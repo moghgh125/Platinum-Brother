@@ -29,7 +29,7 @@ $$('[data-i18n-attr]').forEach((el) => {
 function initialLang() {
   const q = new URLSearchParams(location.search).get('lang');
   if (q === 'ar' || q === 'en') return q;
-  return 'en'; // English is the default; Arabic only via ?lang=ar or the toggle
+  try { return localStorage.getItem('pb-lang') === 'ar' ? 'ar' : 'en'; } catch { return 'en'; }
 }
 
 function applyLang(next) {
