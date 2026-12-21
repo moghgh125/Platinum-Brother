@@ -48,7 +48,7 @@ function applyLang(next) {
   $$('[data-i18n-attr]').forEach((el) => {
     el.dataset.i18nAttr.split(',').forEach((pair) => { const [attr, key] = pair.split(':'); el.setAttribute(attr, ar ? AR[key] ?? EN_ATTR[key] : EN_ATTR[key]); });
   });
-  $$('.service').forEach((li) => { const cta = $('.service__cta', li); cta?.setAttribute('aria-label', `${t('enquire')} ${$('.service__title', li).textContent}`); });
+  $$('.service, .svx-card').forEach((li) => { const cta = $('.service__cta', li); cta?.setAttribute('aria-label', `${t('enquire')} ${$('.service__title', li).textContent}`); });
   const toggle = $('[data-lang-toggle]');
   toggle.setAttribute('aria-label', t('langLabel'));
   $$('[data-lang-opt]', toggle).forEach((o) => o.classList.toggle('is-active', o.dataset.langOpt === next));
@@ -526,40 +526,52 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuOpen
 
 /* ============================================================== services */
 function setupServices() {
-  const items = $$('.service');
-  const stage = $('[data-svc-stage]');
-  const imgs = stage ? $$('.svc-stage__img', stage) : [];
-  const label = $('[data-svc-label]'), count = $('[data-svc-count]'), bar = $('[data-svc-bar]');
-  let current = 0;
-  const activate = (i) => {
-    if (i === current || !items[i]) return;
-    items.forEach((li, k) => li.classList.toggle('is-active', k === i));
-    imgs.forEach((im, k) => { im.classList.toggle('is-prev', k === current); im.classList.toggle('is-active', k === i); });
-    current = i;
+  const sec = $('.services'), wrap = $('[data-svx]'), track = $('[data-svx-track]');
+  if (!wrap || !track) return;
+  const cards = $$('[data-svx-card]', track), imgs = cards.map((c) => $('img', c));
+  const count = $('[data-svx-count]'), bar = $('[data-svx-bar]');
+  let active = -1;
+  const setActive = (i) => {
+    if (i === active) return;
+    active = i;
+    cards.forEach((c, k) => c.classList.toggle('is-active', k === i));
     if (count) count.textContent = String(i + 1).padStart(2, '0');
-    if (bar) bar.style.setProperty('--p', ((i + 1) / items.length).toFixed(4));
-    if (label) { const txt = imgs[i]?.dataset.label || ''; reduced ? (label.textContent = txt) : scramble(label, txt, 500); }
   };
-  if (bar) bar.style.setProperty('--p', (1 / items.length).toFixed(4));
-  items.forEach((li, i) => {
-    li.addEventListener('pointerenter', () => finePointer && activate(i));
-    li.addEventListener('focusin', () => activate(i));
+  // which card sits closest to the reading line; each photo drifts against the travel (parallax)
+  const sync = (pickActive = true) => {
+    const mid = innerWidth * (root.dir === 'rtl' ? 0.62 : 0.38);
+    let best = 0, bd = Infinity;
+    cards.forEach((c, k) => {
+      const r = c.getBoundingClientRect(), cx = r.left + r.width / 2;
+      const dd = Math.abs(cx - mid); if (dd < bd) { bd = dd; best = k; }
+      imgs[k].style.setProperty('--par', `${(((cx / innerWidth) - 0.5) * -70).toFixed(1)}px`);
+    });
+    if (pickActive) setActive(best);
+  };
+  const pinned = gsap && !reduced && matchMedia('(min-width: 900px)').matches;
+  if (!pinned) {
+    track.addEventListener('scroll', () => {
+      sync();
+      const max = track.scrollWidth - track.clientWidth;
+      if (bar) bar.style.setProperty('--p', (max > 0 ? Math.max(1 / cards.length, Math.abs(track.scrollLeft) / max) : 1).toFixed(4));
+    }, { passive: true });
+    sync();
+    return;
+  }
+  sec.classList.add('is-reel');
+  const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+  const tw = gsap.to(track, { x: () => (root.dir === 'rtl' ? 1 : -1) * dist(), ease: 'none' });
+  ST.create({
+    trigger: sec, start: 'top top', end: () => `+=${dist() * 1.15}`, pin: true, scrub: 0.9, animation: tw, invalidateOnRefresh: true,
+    onUpdate: (self) => {
+      if (bar) bar.style.setProperty('--p', Math.max(1 / cards.length, self.progress).toFixed(4));
+      sync(false); setActive(Math.round(self.progress * (cards.length - 1))); // highlight follows the scroll exactly
+    },
   });
-  // Scroll-driven: the row crossing the middle of the viewport becomes active
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) activate(Number(e.target.dataset.svc)); });
-  }, { rootMargin: '-48% 0px -48% 0px', threshold: 0 });
-  items.forEach((li) => io.observe(li));
-
-  // Stage: gentle pointer tilt
-  if (!stage || !finePointer || !gsap || reduced) return;
-  const frame = $('.svc-stage__frame', stage);
-  frame.addEventListener('pointermove', (e) => {
-    const r = frame.getBoundingClientRect();
-    const dx = (e.clientX - r.left) / r.width - 0.5, dy = (e.clientY - r.top) / r.height - 0.5;
-    gsap.to(frame, { rotateY: dx * 6, rotateX: -dy * 6, transformPerspective: 1200, duration: 0.8, ease: 'power3.out' });
-  });
-  frame.addEventListener('pointerleave', () => gsap.to(frame, { rotateY: 0, rotateX: 0, duration: 1, ease: 'power3.out' }));
+  new MutationObserver(() => { gsap.set(track, { x: 0 }); ST.refresh(); }).observe(root, { attributes: true, attributeFilter: ['dir'] });
+  // cards rise in as the section arrives
+  gsap.from(cards, { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: sec, start: 'top 70%', once: true } });
+  sync(false); setActive(0);
 }
 
 function setupIntroMedia() {
