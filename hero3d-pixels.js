@@ -48,7 +48,7 @@ function buildEnvironment(renderer) {
   return tex;
 }
 
-export async function createHero({ canvas, stage, lowPower = false, rtl = false, onAnchors = () => {} }) {
+export async function createHero({ canvas, stage, lowPower = false, rtl = false, mobileBoard = false, onAnchors = () => {} }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowPower ? 1.25 : 1.75));
   renderer.setClearColor(0x000736, 1);
@@ -206,8 +206,22 @@ export async function createHero({ canvas, stage, lowPower = false, rtl = false,
     state.halfW = state.halfH * camera.aspect;
     state.mobile = camera.aspect < 0.9;
     // Concept frame: ring centre ≈ 69% width, vertically centred, outer diameter ≈ 78% of the height
+    state.bb = state.mobile && mobileBoard ? mobileBoardPose(h) : null;
     state.base = state.mobile ? mobileBase(h)
       : { x: state.halfW * 0.38, y: -state.halfH * 0.06, s: Math.min(1.0, (state.halfH * 2 * 0.66) / 4.5) };
+  }
+  // Phones: where the billboard sits while it plays — under the hero copy, as wide as the screen allows
+  function mobileBoardPose(h) {
+    const st = stage.getBoundingClientRect();
+    const last = document.querySelector('.hero__content .tbc') || document.querySelector('.hero__ctas');
+    const f = last ? clamp01((last.getBoundingClientRect().bottom - st.top) / h) + 0.07 : 0.66;
+    const k = 9.6 / CAM_Z;                                    // the camera pulls back while the billboard is up
+    const hh = state.halfH * k, hw = state.halfW * k;
+    const top = hh * (1 - 2 * f), bottom = -hh * 0.96;
+    const sW = (hw * 2 * 0.9) / (WW + 0.3);
+    const sH = ((top - bottom) * 0.92) / (WH + 0.25 + POLE * 0.35);
+    const sc = Math.min(sW, sH);
+    return { x: 0, y: (top - (WH / 2 + 0.15) * sc) / k, s: sc };
   }
   // Phones: centre the whole ring in the space left under the copy (measured from the DOM), so it is never cut off
   function mobileBase(h) {
@@ -262,10 +276,11 @@ export async function createHero({ canvas, stage, lowPower = false, rtl = false,
     state.spin += dt * (0.07 + Math.abs(state.velS) * 0.0015) * (1 - b * (1 - c));
 
     // rig
-    const s = base.s * lerp(0.85, 1, outExpo(I));
+    const bb = state.bb, wB = b * (1 - c);
+    const s = (bb ? lerp(base.s, bb.s, wB) : base.s) * lerp(0.85, 1, outExpo(I));
     rig.scale.set(s * state.dirS, s, s);
-    rig.position.x = lerp(base.x, mob ? 0 : 0.3, b * (1 - c)) * state.dir + lerp(0, 0, c) + state.mxS * 0.08;
-    rig.position.y = lerp(base.y, mob ? base.y * 0.5 : 0.55, b * (1 - c)) + Math.sin(t * 0.6) * 0.04;
+    rig.position.x = lerp(base.x, bb ? bb.x : mob ? 0 : 0.3, b * (1 - c)) * state.dir + lerp(0, 0, c) + state.mxS * 0.08;
+    rig.position.y = lerp(base.y, bb ? bb.y : mob ? base.y * 0.5 : 0.55, b * (1 - c)) + Math.sin(t * 0.6) * 0.04;
     rig.rotation.x = (-my * 0.18 + a * 0.35) * (1 - b) * (1 - c) + 0.0;
     rig.rotation.y = (mxm * 0.28 - a * 0.25) * (1 - b) + b * (1 - c) * (mxm * 0.1 - 0.24 * state.dir);
     rig.updateMatrixWorld();
@@ -395,6 +410,7 @@ export async function createHero({ canvas, stage, lowPower = false, rtl = false,
 
   return {
     setProgress(v) { state.target = clamp01(v); },
+    jumpTo(v) { state.p = state.target = clamp01(v); },   // loop wrap (p = 1 and p = 0 look the same: the ring)
     setVelocity(v) { state.vel = v; },
     setDir(isRtl) { state.dir = isRtl ? -1 : 1; },
     playIntro() { state.introStart = clock.elapsedTime; start(); },

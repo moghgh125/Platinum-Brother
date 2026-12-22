@@ -9,6 +9,8 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const isMobile = () => matchMedia('(max-width: 767px)').matches;
+// Phones, Pixels hero (Prototype 1): the billboard plays by itself under the copy — no extra scrolling
+const MOBILE_AUTO = new URLSearchParams(location.search).get('hero') !== 'symbol';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const waitFor = (test, timeout = 6000) => new Promise((res) => {
   const t0 = performance.now();
@@ -153,6 +155,27 @@ async function runPreloader(tasks) {
   pre.el.remove();
 }
 
+/* ====================================== phone hero: billboard plays by itself */
+// While the hero is on screen: ring → billboard (holds, its ad plays) → ring, on a loop. The copy stays put.
+function mobileAutoHero() {
+  const pr = { v: 0 };
+  const push = () => hero3d?.setProgress(pr.v);
+  const tl = gsap.timeline({ paused: true, repeat: -1 })
+    .to(pr, { v: 0.6, duration: 3.4, ease: 'power1.inOut', onUpdate: push })      // burst → pixels line up into the billboard
+    .to({}, { duration: 2.6 })                                                        // the billboard holds
+    .to(pr, { v: 0.98, duration: 2.4, ease: 'power1.inOut', onUpdate: push })     // back into the ring
+    .to({}, { duration: 2.4 })                                                        // the ring rests
+    .call(() => { pr.v = 0; hero3d?.jumpTo?.(0); });
+  let started = false, visible = true;
+  const go = () => { if (!started || !visible || document.hidden) tl.pause(); else tl.play(); };
+  const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; go(); }, { threshold: 0.35 });
+  io.observe($('.hero'));
+  const onVis = () => go();
+  document.addEventListener('visibilitychange', onVis);
+  const t0 = setTimeout(() => { started = true; go(); }, 3600);                   // let the intro assemble first
+  return () => { clearTimeout(t0); io.disconnect(); document.removeEventListener('visibilitychange', onVis); tl.kill(); hero3d?.setProgress(0); };
+}
+
 /* ============================================================== 3D hero */
 async function initHero() {
   const stage = $('[data-hero-stage]'), canvas = $('[data-hero-canvas]');
@@ -165,7 +188,7 @@ async function initHero() {
     const lowPower = new URLSearchParams(location.search).has('lite') || isMobile() || (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
     const specs = $$('[data-spec]');
     const ctrl = await createHero({
-      canvas, stage, lowPower, rtl: root.dir === 'rtl',
+      canvas, stage, lowPower, rtl: root.dir === 'rtl', mobileBoard: MOBILE_AUTO,
       onAnchors(pts, p, intro, w) {
         if (isMobile()) return;
         specs.forEach((el, i) => {
@@ -297,6 +320,7 @@ function setupMotion() {
     return () => trig.kill();
   });
   mm.add('(max-width: 767px)', () => {
+    if (MOBILE_AUTO) return mobileAutoHero();
     const trig = ST.create({ trigger: '.hero', start: 'top top', end: 'bottom top', onUpdate: (self) => hero3d?.setProgress(self.progress * 0.3) });
     gsap.to('.hero__content', { yPercent: -10, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     return () => trig.kill();
@@ -609,7 +633,7 @@ function setupLangToggle() {
     if (!hero3d) return;
     $('[data-hero-stage]').classList.add('is-3d');
     const tr = ST?.getAll().find((t) => t.trigger?.classList?.contains('hero') && !t.animation);
-    if (tr) hero3d.setProgress(isMobile() ? tr.progress * 0.3 : tr.progress);
+    if (tr && !(isMobile() && MOBILE_AUTO)) hero3d.setProgress(isMobile() ? tr.progress * 0.3 : tr.progress);
     reduced ? hero3d.skipIntro() : hero3d.playIntro();
   });
   ST?.refresh();
