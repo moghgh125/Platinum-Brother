@@ -207,7 +207,7 @@ export async function createHero({ canvas, stage, lowPower = false, rtl = false,
     state.mobile = camera.aspect < 0.9;
     // Concept frame: ring centre ≈ 69% width, vertically centred, outer diameter ≈ 78% of the height
     state.base = state.mobile
-      ? { x: state.halfW * 0.25, y: -state.halfH * 0.86, s: Math.min(0.62, state.halfW / 3.0) }
+      ? { x: state.halfW * 0.3, y: -state.halfH * 1.02, s: Math.min(0.56, state.halfW / 3.2) } // mobile: low, clear of the copy and buttons
       : { x: state.halfW * 0.38, y: -state.halfH * 0.06, s: Math.min(1.0, (state.halfH * 2 * 0.66) / 4.5) };
   }
   layout();
