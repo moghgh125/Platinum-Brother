@@ -764,7 +764,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   .section__head { margin-bottom: 28px; gap: 16px; }
   .h2 { font-size: clamp(32px, 9vw, 40px); }
   /* hero: copy on top, buttons side by side, the 3D ring frames the lower part of the screen */
-  .hero__sticky { min-height: 720px; }
+  .hero__sticky { min-height: 600px; }
   .hero__content { padding-top: 92px; }
   .hero__title { font-size: clamp(42px, 12.4vw, 54px); }
   .hero__sub { font-size: 16px; margin-bottom: 20px; }
@@ -817,8 +817,9 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 }
 @media (max-width: 374px) {
   .hero__step, .hero__index .px { display: none; }
-  .hero__ctas { flex-direction: column; }
-  .hero__ctas .btn { width: 100%; flex: none; }
+  .hero__ctas .btn { padding: 0 8px; font-size: 13px; }
+  .hero__ctas .btn__arrow { display: none; }
+  .hero__sub { font-size: 15px; }
   .service { grid-template-columns: 72px 1fr; }
   .service__img { width: 72px; height: 72px; }
 }

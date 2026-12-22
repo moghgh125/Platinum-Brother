@@ -206,12 +206,24 @@ export async function createHero({ canvas, stage, lowPower = false, rtl = false,
     state.halfW = state.halfH * camera.aspect;
     state.mobile = camera.aspect < 0.9;
     // Concept frame: ring centre ≈ 69% width, vertically centred, outer diameter ≈ 78% of the height
-    state.base = state.mobile
-      ? { x: state.halfW * 0.3, y: -state.halfH * 1.02, s: Math.min(0.56, state.halfW / 3.2) } // mobile: low, clear of the copy and buttons
+    state.base = state.mobile ? mobileBase(h)
       : { x: state.halfW * 0.38, y: -state.halfH * 0.06, s: Math.min(1.0, (state.halfH * 2 * 0.66) / 4.5) };
+  }
+  // Phones: centre the whole ring in the space left under the copy (measured from the DOM), so it is never cut off
+  function mobileBase(h) {
+    const st = stage.getBoundingClientRect();
+    const last = document.querySelector('.hero__content .tbc') || document.querySelector('.hero__ctas');
+    const f = last ? clamp01((last.getBoundingClientRect().bottom - st.top) / h) : 0.6;
+    const top = state.halfH * (1 - 2 * f) - state.halfH * 0.1;   // a little air under the copy
+    const bottom = -state.halfH * 0.94;
+    const room = Math.max(0.6, top - bottom);
+    const OUTER = 4.6;                                             // ring outer diameter at scale 1 (R + r + cube, ×2)
+    const sc = Math.min(room / OUTER, (state.halfW * 1.72) / OUTER, 0.62);
+    return { x: 0, y: (top + bottom) / 2 - state.halfH * 0.02, s: sc };
   }
   layout();
   new ResizeObserver(() => { layout(); if (!running) renderOnce(); }).observe(stage);
+  document.fonts?.ready.then(() => { layout(); if (!running) renderOnce(); }); // copy height settles once fonts load
 
   window.addEventListener('pointermove', (e) => {
     const rc = stage.getBoundingClientRect();
