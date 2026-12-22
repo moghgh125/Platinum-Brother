@@ -206,13 +206,25 @@ export async function createHero({ canvas, stage, lowPower = false, rtl = false,
     state.halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * CAM_Z;
     state.halfW = state.halfH * camera.aspect;
     state.mobile = camera.aspect < 0.9;
-    state.base = state.mobile
-      ? { x: 0.15, y: -state.halfH * 0.64, s: Math.min(0.85, state.halfW / 2.8) }
+    state.base = state.mobile ? mobileBase(h)
       : { x: state.halfW * 0.36, y: -0.1, s: Math.min(1.12, state.halfW / 4.4) };
+  }
+  // Phones: centre the ring in the space left under the copy (measured from the DOM), so it is never cut off
+  function mobileBase(h) {
+    const st = stage.getBoundingClientRect();
+    const last = document.querySelector('.hero__content .tbc') || document.querySelector('.hero__ctas');
+    const f = last ? Math.min(1, Math.max(0, (last.getBoundingClientRect().bottom - st.top) / h)) : 0.6;
+    const top = state.halfH * (1 - 2 * f) - state.halfH * 0.1;
+    const bottom = -state.halfH * 0.94;
+    const room = Math.max(0.6, top - bottom);
+    const OUTER = 4.5;                       // ring (R 1.25 + tube 0.42, ×2) plus the pixels around it, at scale 1
+    const sc = Math.min(room / OUTER, (state.halfW * 1.7) / OUTER, 0.85);
+    return { x: 0, y: (top + bottom) / 2 - state.halfH * 0.05, s: sc };
   }
   layout();
   const ro = new ResizeObserver(() => { layout(); if (!running) renderOnce(); });
   ro.observe(stage);
+  document.fonts?.ready.then(() => { layout(); if (!running) renderOnce(); }); // copy height settles once fonts load
 
   const onPointer = (e) => {
     const r = stage.getBoundingClientRect();
