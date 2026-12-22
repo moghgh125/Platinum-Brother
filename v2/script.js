@@ -190,6 +190,7 @@ function setupHeroWindow() {
   hw.slides.forEach((s) => { const img = $('img', s); img?.decode?.().catch(() => {}); });
   hw.open = (reduced || !gsap) ? 1 : 0;
   addEventListener('resize', () => renderHero(true));
+  document.fonts?.ready.then(() => renderHero(true)); // copy height settles once fonts load (phones place the window under it)
   new MutationObserver(() => renderHero(true)).observe(root, { attributes: true, attributeFilter: ['dir'] });
   renderHero(true);
   if (!gsap || reduced) return;
@@ -238,8 +239,11 @@ function renderHero(force) {
   if (m) { // start the window just below the copy block
     const last = hw.content.lastElementChild, top = hw.el.getBoundingClientRect().top;
     if (last) mt = Math.max(H * 0.5, last.getBoundingClientRect().bottom - top + 28);
-    mt = Math.min(mt, H - 240);
-  }
+    // short phones: grow the hero rather than slide the window over the copy
+    const box = hw.el.parentElement, need = Math.ceil(mt + 220 + H * 0.05);
+    if (H < need && box.style.minHeight !== `${need}px`) { box.style.minHeight = `${need}px`; requestAnimationFrame(() => renderHero(true)); }
+    mt = Math.min(mt, H - 220);
+  } else if (hw.el.parentElement.style.minHeight) hw.el.parentElement.style.minHeight = '';
   const rest = m ? { l: mg, t: mt, r: mg, b: H * 0.05 } : { l: W * 0.47, t: H * 0.13, r: mg, b: H * 0.1 };
   const l = lerp(rest.l, 0, e), t = lerp(rest.t, 0, e), r = lerp(rest.r, 0, e), b = lerp(rest.b, 0, e);
   const sk = (H - t - b) * SKEW * (1 - e);
