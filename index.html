@@ -62,7 +62,7 @@
   <nav class="rail" aria-label="Section progress" data-rail>
     <span class="rail__num mono" data-rail-num>00</span>
     <span class="rail__track"><i data-rail-fill></i></span>
-    <span class="rail__total mono">09</span>
+    <span class="rail__total mono">10</span>
   </nav>
 
   <header class="nav" data-nav>
@@ -72,11 +72,14 @@
       </a>
       <nav class="nav__links" aria-label="Primary">
         <ul>
-          <li><a href="#services" data-i18n="nav.services">Services</a></li>
-          <li><a href="#work" data-i18n="nav.work">Work</a></li>
-          <li><a href="#process" data-i18n="nav.process">Process</a></li>
-          <li><a href="#about" data-i18n="nav.about">About</a></li>
-          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+          <li class="has-sub"><a href="about.html" data-i18n="nav.about">About us</a><div class="nav__sub"><ul><li><a href="about.html" data-i18n="sub.about.overview">Overview</a></li><li><a href="about-vision-2030.html" data-i18n="sub.about.vision">Vision 2030</a></li><li><a href="about-leadership.html" data-i18n="sub.about.leadership">Leadership</a></li></ul></div></li>
+          <li class="has-sub"><a href="channels.html" data-i18n="nav.channels">Channels</a><div class="nav__sub"><ul><li><a href="channels.html" data-i18n="sub.ch.indoor">Indoor</a></li><li><a href="channels-youth.html" data-i18n="sub.ch.youth">Youth</a></li><li><a href="channels-outdoor.html" data-i18n="sub.ch.outdoor">Outdoor</a></li></ul></div></li>
+          <li><a href="formats.html" data-i18n="nav.formats">Formats</a></li>
+          <li class="has-sub"><a href="measurement.html" data-i18n="nav.measurement">Measurement</a><div class="nav__sub"><ul><li><a href="measurement.html" data-i18n="sub.m.dashboard">Dashboard</a></li><li><a href="measurement-reporting.html" data-i18n="sub.m.reporting">Management &amp; reporting</a></li></ul></div></li>
+          <li><a href="case-studies.html" data-i18n="nav.work">Case studies</a></li>
+          <li class="has-sub"><a href="activation.html" data-i18n="nav.activation">In-mall activation</a><div class="nav__sub"><ul><li><a href="activation.html" data-i18n="sub.act.overview">Overview</a></li><li><a href="activation-gallery.html" data-i18n="sub.act.gallery">Gallery</a></li><li><a href="activation-360.html" data-i18n="sub.act.360">360° tour</a></li></ul></div></li>
+          <li><a href="careers.html" data-i18n="nav.careers">Careers</a></li>
+          <li><a href="contact.html" data-i18n="nav.contact">Contact us</a></li>
         </ul>
       </nav>
       <div class="nav__actions">
@@ -94,11 +97,14 @@
   <div class="menu" id="menu" data-menu hidden>
     <nav aria-label="Mobile">
       <ol class="menu__list">
-        <li><a href="#services"><span class="mono">[01]</span><span data-i18n="nav.services">Services</span></a></li>
-        <li><a href="#work"><span class="mono">[02]</span><span data-i18n="nav.work">Work</span></a></li>
-        <li><a href="#process"><span class="mono">[03]</span><span data-i18n="nav.process">Process</span></a></li>
-        <li><a href="#about"><span class="mono">[04]</span><span data-i18n="nav.about">About</span></a></li>
-        <li><a href="#contact"><span class="mono">[05]</span><span data-i18n="nav.contact">Contact</span></a></li>
+        <li><a href="about.html"><span class="mono">[01]</span><span data-i18n="nav.about">About us</span></a><div class="menu__sub"><a href="about.html" data-i18n="sub.about.overview">Overview</a><a href="about-vision-2030.html" data-i18n="sub.about.vision">Vision 2030</a><a href="about-leadership.html" data-i18n="sub.about.leadership">Leadership</a></div></li>
+        <li><a href="channels.html"><span class="mono">[02]</span><span data-i18n="nav.channels">Channels</span></a><div class="menu__sub"><a href="channels.html" data-i18n="sub.ch.indoor">Indoor</a><a href="channels-youth.html" data-i18n="sub.ch.youth">Youth</a><a href="channels-outdoor.html" data-i18n="sub.ch.outdoor">Outdoor</a></div></li>
+        <li><a href="formats.html"><span class="mono">[03]</span><span data-i18n="nav.formats">Formats</span></a></li>
+        <li><a href="measurement.html"><span class="mono">[04]</span><span data-i18n="nav.measurement">Measurement</span></a><div class="menu__sub"><a href="measurement.html" data-i18n="sub.m.dashboard">Dashboard</a><a href="measurement-reporting.html" data-i18n="sub.m.reporting">Management &amp; reporting</a></div></li>
+        <li><a href="case-studies.html"><span class="mono">[05]</span><span data-i18n="nav.work">Case studies</span></a></li>
+        <li><a href="activation.html"><span class="mono">[06]</span><span data-i18n="nav.activation">In-mall activation</span></a><div class="menu__sub"><a href="activation.html" data-i18n="sub.act.overview">Overview</a><a href="activation-gallery.html" data-i18n="sub.act.gallery">Gallery</a><a href="activation-360.html" data-i18n="sub.act.360">360° tour</a></div></li>
+        <li><a href="careers.html"><span class="mono">[07]</span><span data-i18n="nav.careers">Careers</span></a></li>
+        <li><a href="contact.html"><span class="mono">[08]</span><span data-i18n="nav.contact">Contact us</span></a></li>
       </ol>
     </nav>
     <div class="menu__foot">
@@ -136,7 +142,6 @@
             <a class="btn btn--primary btn--l magnetic" href="#contact"><span data-i18n="cta.plan">Plan a campaign</span><span class="btn__arrow" aria-hidden="true">→</span></a>
             <a class="btn btn--secondary btn--l magnetic" href="#work"><span data-i18n="cta.work">See our work</span><span class="btn__arrow" aria-hidden="true">→</span></a>
           </div>
-          <p class="tbc reveal-up" data-i18n="tbc.copy">Draft copy — confirm</p>
         </div>
 
         <div class="hero__chapter" data-chapter aria-hidden="true">
@@ -166,12 +171,13 @@
         <div class="intro__layout">
           <div class="intro__copy">
             <p class="index"><i class="px" aria-hidden="true"></i><span class="mono" data-scramble>[01]</span> <span class="mono" data-i18n="intro.kicker">Who we are</span></p>
-            <h2 class="h2 intro__statement" id="intro-title" data-fill data-i18n="intro.statement">Platinum Brothers connects brands with audiences through digital screens — planned, placed and measured with precision.</h2>
+            <h2 class="h2 intro__statement" id="intro-title" data-fill data-i18n="intro.statement">Platinum Brothers offers indoor and outdoor digital screens built to catch attention and move people to act — reaching audiences at the moments they are most receptive.</h2>
             <ol class="pillars" role="list">
               <li class="pillar"><span class="pillar__idx mono">01</span><span class="pillar__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></span><h3 class="pillar__title" data-i18n="pillar.1.t">Plan</h3><p class="pillar__desc" data-i18n="pillar.1.d">Audience, location and schedule — defined before a single slot is booked.</p></li>
               <li class="pillar"><span class="pillar__idx mono">02</span><span class="pillar__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="12" rx="1.5"/><path d="M12 16.5v5M7.5 21.5h9"/><rect x="6" y="8" width="3" height="3"/><rect x="10.5" y="8" width="3" height="3"/></svg></span><h3 class="pillar__title" data-i18n="pillar.2.t">Place</h3><p class="pillar__desc" data-i18n="pillar.2.d">The right format on the right screen, at the right moment.</p></li>
               <li class="pillar"><span class="pillar__idx mono">03</span><span class="pillar__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20.5h18"/><path d="M6 17V11M11 17V6M16 17v-8M21 17V3.5"/></svg></span><h3 class="pillar__title" data-i18n="pillar.3.t">Measure</h3><p class="pillar__desc" data-i18n="pillar.3.d">Proof of play and reporting after every campaign.</p></li>
             </ol>
+            <a class="btn btn--secondary btn--l magnetic intro__more" href="about.html"><span data-i18n="home.more.about">More about us</span><span class="btn__arrow" aria-hidden="true">→</span></a>
           </div>
           <figure class="intro__media" data-intro-media>
             <div class="intro__frame">
@@ -179,148 +185,150 @@
               <i class="corner corner--tl" aria-hidden="true"></i><i class="corner corner--tr" aria-hidden="true"></i><i class="corner corner--bl" aria-hidden="true"></i><i class="corner corner--br" aria-hidden="true"></i>
             </div>
             <figcaption class="intro__badge"><i class="live-dot" aria-hidden="true"></i><span class="mono" data-i18n="hero.kicker">[ Digital screen media ]</span></figcaption>
-            <span class="intro__imgnote mono" data-i18n="tbc.image">Illustrative image — AI generated</span>
           </figure>
         </div>
         <ul class="stats" role="list">
-          <li class="stat"><span class="stat__idx mono">[01]</span><span class="stat__value" data-decode>[00]+</span><span class="stat__label" data-i18n="stat.screens">Screens — TBC</span></li>
-          <li class="stat"><span class="stat__idx mono">[02]</span><span class="stat__value" data-decode>[00]</span><span class="stat__label" data-i18n="stat.cities">Cities — TBC</span></li>
-          <li class="stat"><span class="stat__idx mono">[03]</span><span class="stat__value" data-decode>[00]+</span><span class="stat__label" data-i18n="stat.campaigns">Campaigns — TBC</span></li>
-          <li class="stat"><span class="stat__idx mono">[04]</span><span class="stat__value" data-decode>[00]</span><span class="stat__label" data-i18n="stat.formats">Formats — TBC</span></li>
+          <li class="stat"><span class="stat__idx mono">[01]</span><span class="stat__value" data-decode>[00]+</span><span class="stat__label" data-i18n="stat.cities">Cities — TBC</span></li>
+          <li class="stat"><span class="stat__idx mono">[02]</span><span class="stat__value" data-decode>[00]+</span><span class="stat__label" data-i18n="stat.malls">Shopping malls — TBC</span></li>
+          <li class="stat"><span class="stat__idx mono">[03]</span><span class="stat__value" data-decode>[00]+</span><span class="stat__label" data-i18n="stat.formats">Formats — TBC</span></li>
+          <li class="stat"><span class="stat__idx mono">[04]</span><span class="stat__value" data-decode>[00]+</span><span class="stat__label" data-i18n="stat.touch">Touch points — TBC</span></li>
         </ul>
-        <p class="tbc" data-i18n="tbc.stats">Placeholder numbers — real figures to be supplied</p>
       </div>
     </section>
 
-    <!-- 03 SERVICES -->
-    <section class="section section--surface services" id="services" data-section="03" aria-labelledby="services-title">
+    <!-- 03 FORMATS (white band) -->
+    <section class="section section--light band-top services" id="services" data-section="03" aria-labelledby="services-title">
       <div class="container">
         <div class="section__head">
           <div>
-            <p class="index"><i class="px" aria-hidden="true"></i><span class="mono" data-scramble>[02]</span> <span class="mono" data-i18n="services.kicker">Services</span></p>
-            <h2 class="h2" id="services-title" data-split data-i18n="services.title">Formats &amp; capabilities</h2>
+            <p class="index"><i class="px" aria-hidden="true"></i><span class="mono" data-scramble>[02]</span> <span class="mono" data-i18n="services.kicker">Formats</span></p>
+            <h2 class="h2" id="services-title" data-split data-i18n="services.title">Channels &amp; formats</h2>
           </div>
-          <p class="section__lede" data-i18n="services.lede">Every placement specified like a technical sheet: format, location, audience and schedule.</p>
+          <p class="section__lede" data-i18n="services.lede">Out-of-home channels that pair modern screen technology with high-attention advertising spaces.</p>
+          <a class="btn btn--secondary btn--l magnetic" href="formats.html"><span data-i18n="pg.formats.all">View all formats</span><span class="btn__arrow" aria-hidden="true">→</span></a>
         </div>
 
         <div class="services__layout">
           <ul class="services__list" role="list" data-services>
-          <li class="service is-active" data-service="indoor" data-svc="0">
-            <img class="service__img" src="assets/img/svc-indoor.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async">
+          <li class="service is-active" data-service="mega" data-svc="0">
+            <img class="service__img" src="assets/img/hero4-mall.jpg" alt="" width="1536" height="864" loading="lazy" decoding="async">
             <div class="service__row">
               <span class="service__idx mono">[01]</span>
               <div class="service__main">
-                <h3 class="service__title" data-i18n="svc.1.t">Indoor digital screens</h3>
-                <p class="service__desc" data-i18n="svc.1.d">Mall, retail and venue screen networks.</p>
+                <h3 class="service__title" data-i18n="svc.1.t">Digital mega screens</h3>
+                <p class="service__desc" data-i18n="svc.1.d">High-definition, large-format screens built for maximum visibility.</p>
               </div>
-              <span class="chip mono">INDOOR · TBC</span>
-              <a class="service__cta" href="#contact" data-prefill="indoor" aria-label="Enquire about indoor digital screens"><span aria-hidden="true">→</span></a>
+              <span class="chip mono">MEGA · TBC</span>
+              <a class="service__cta" href="format-digital-mega-screen.html" aria-label="View digital mega screens"><span aria-hidden="true">→</span></a>
             </div>
           </li>
-          <li class="service" data-service="outdoor" data-svc="1">
-            <img class="service__img" src="assets/img/svc-outdoor.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async">
+          <li class="service" data-service="mupi" data-svc="1">
+            <img class="service__img" src="assets/img/svc-indoor.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async">
             <div class="service__row">
               <span class="service__idx mono">[02]</span>
               <div class="service__main">
-                <h3 class="service__title" data-i18n="svc.2.t">Outdoor digital billboards</h3>
-                <p class="service__desc" data-i18n="svc.2.d">Large-format roadside and landmark screens.</p>
+                <h3 class="service__title" data-i18n="svc.2.t">Smart digital MUPI</h3>
+                <p class="service__desc" data-i18n="svc.2.d">Street-furniture style digital panels that build reach and frequency.</p>
               </div>
-              <span class="chip mono">OUTDOOR · TBC</span>
-              <a class="service__cta" href="#contact" data-prefill="outdoor" aria-label="Enquire about outdoor digital billboards"><span aria-hidden="true">→</span></a>
+              <span class="chip mono">MUPI · TBC</span>
+              <a class="service__cta" href="format-smart-digital-mupi.html" aria-label="View smart digital mupi"><span aria-hidden="true">→</span></a>
             </div>
           </li>
-          <li class="service" data-service="planning" data-svc="2">
-            <img class="service__img" src="assets/img/svc-planning.jpg" alt="" width="1000" height="667" loading="lazy" decoding="async">
+          <li class="service" data-service="strips" data-svc="2">
+            <img class="service__img" src="assets/img/work-metro.jpg" alt="" width="1200" height="805" loading="lazy" decoding="async">
             <div class="service__row">
               <span class="service__idx mono">[03]</span>
               <div class="service__main">
-                <h3 class="service__title" data-i18n="svc.3.t">Campaign planning</h3>
-                <p class="service__desc" data-i18n="svc.3.d">Audience, location and schedule planning.</p>
+                <h3 class="service__title" data-i18n="svc.3.t">Digital strips</h3>
+                <p class="service__desc" data-i18n="svc.3.d">Runs of connected screens that wrap a space in motion and light.</p>
               </div>
-              <span class="chip mono">PLANNING</span>
-              <a class="service__cta" href="#contact" data-prefill="both" aria-label="Enquire about campaign planning"><span aria-hidden="true">→</span></a>
+              <span class="chip mono">STRIPS · TBC</span>
+              <a class="service__cta" href="format-digital-strips.html" aria-label="View digital strips"><span aria-hidden="true">→</span></a>
             </div>
           </li>
-          <li class="service" data-service="content" data-svc="3">
+          <li class="service" data-service="zones" data-svc="3">
             <img class="service__img" src="assets/img/svc-content.jpg" alt="" width="1000" height="667" loading="lazy" decoding="async">
             <div class="service__row">
               <span class="service__idx mono">[04]</span>
               <div class="service__main">
-                <h3 class="service__title" data-i18n="svc.4.t">Screen-first content</h3>
-                <p class="service__desc" data-i18n="svc.4.d">Creative adapted to every format and duration.</p>
+                <h3 class="service__title" data-i18n="svc.4.t">Digital zones</h3>
+                <p class="service__desc" data-i18n="svc.4.d">Interactive branded zones that invite people to step in and engage.</p>
               </div>
-              <span class="chip mono">CONTENT</span>
-              <a class="service__cta" href="#contact" data-prefill="unsure" aria-label="Enquire about screen-first content"><span aria-hidden="true">→</span></a>
+              <span class="chip mono">ZONES · TBC</span>
+              <a class="service__cta" href="format-digital-zones.html" aria-label="View digital zones"><span aria-hidden="true">→</span></a>
             </div>
           </li>
-          <li class="service" data-service="data" data-svc="4">
-            <img class="service__img" src="assets/img/svc-data.jpg" alt="" width="1000" height="667" loading="lazy" decoding="async">
+          <li class="service" data-service="youth" data-svc="4">
+            <img class="service__img" src="assets/img/svc-gym.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async">
             <div class="service__row">
               <span class="service__idx mono">[05]</span>
               <div class="service__main">
-                <h3 class="service__title" data-i18n="svc.5.t">Data-driven DOOH</h3>
-                <p class="service__desc" data-i18n="svc.5.d">Audience and timing data to target placements.</p>
+                <h3 class="service__title" data-i18n="svc.5.t">Youth &amp; fitness screens</h3>
+                <p class="service__desc" data-i18n="svc.5.d">Screens in gyms and youth venues that reach active audiences.</p>
               </div>
-              <span class="chip mono">TBC</span>
-              <a class="service__cta" href="#contact" data-prefill="unsure" aria-label="Enquire about data-driven DOOH"><span aria-hidden="true">→</span></a>
+              <span class="chip mono">YOUTH · TBC</span>
+              <a class="service__cta" href="format-youth-screens.html" aria-label="View youth &amp; fitness screens"><span aria-hidden="true">→</span></a>
             </div>
           </li>
-          <li class="service" data-service="reporting" data-svc="5">
-            <img class="service__img" src="assets/img/svc-reporting.jpg" alt="" width="1000" height="667" loading="lazy" decoding="async">
+          <li class="service" data-service="activation" data-svc="5">
+            <img class="service__img" src="assets/img/svc-activation.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async">
             <div class="service__row">
               <span class="service__idx mono">[06]</span>
               <div class="service__main">
-                <h3 class="service__title" data-i18n="svc.6.t">Reporting</h3>
-                <p class="service__desc" data-i18n="svc.6.d">Proof of play and campaign reporting.</p>
+                <h3 class="service__title" data-i18n="svc.6.t">In-mall activation</h3>
+                <p class="service__desc" data-i18n="svc.6.d">On-ground brand experiences inside shopping malls.</p>
               </div>
-              <span class="chip mono">REPORTING</span>
-              <a class="service__cta" href="#contact" data-prefill="unsure" aria-label="Enquire about reporting"><span aria-hidden="true">→</span></a>
+              <span class="chip mono">ACTIVATION · TBC</span>
+              <a class="service__cta" href="activation.html" aria-label="View in-mall activation"><span aria-hidden="true">→</span></a>
             </div>
           </li>
           </ul>
           <div class="svc-stage" aria-hidden="true" data-svc-stage>
             <div class="svc-stage__frame">
-              <img class="svc-stage__img is-active" src="assets/img/svc-indoor.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async" data-label="[01] INDOOR · TBC">
-              <img class="svc-stage__img" src="assets/img/svc-outdoor.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async" data-label="[02] OUTDOOR · TBC">
-              <img class="svc-stage__img" src="assets/img/svc-planning.jpg" alt="" width="1000" height="667" loading="lazy" decoding="async" data-label="[03] PLANNING">
-              <img class="svc-stage__img" src="assets/img/svc-content.jpg" alt="" width="1000" height="667" loading="lazy" decoding="async" data-label="[04] CONTENT">
-              <img class="svc-stage__img" src="assets/img/svc-data.jpg" alt="" width="1000" height="667" loading="lazy" decoding="async" data-label="[05] TBC">
-              <img class="svc-stage__img" src="assets/img/svc-reporting.jpg" alt="" width="1000" height="667" loading="lazy" decoding="async" data-label="[06] REPORTING">
+              <img class="svc-stage__img is-active" src="assets/img/hero4-mall.jpg" alt="" width="1536" height="864" loading="lazy" decoding="async" data-label="[01] MEGA · TBC">
+              <img class="svc-stage__img" src="assets/img/svc-indoor.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async" data-label="[02] MUPI · TBC">
+              <img class="svc-stage__img" src="assets/img/work-metro.jpg" alt="" width="1200" height="805" loading="lazy" decoding="async" data-label="[03] STRIPS · TBC">
+              <img class="svc-stage__img" src="assets/img/svc-content.jpg" alt="" width="1000" height="667" loading="lazy" decoding="async" data-label="[04] ZONES · TBC">
+              <img class="svc-stage__img" src="assets/img/svc-gym.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async" data-label="[05] YOUTH · TBC">
+              <img class="svc-stage__img" src="assets/img/svc-activation.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async" data-label="[06] ACTIVATION · TBC">
               <span class="svc-stage__scan"></span>
               <i class="corner corner--tl"></i><i class="corner corner--tr"></i><i class="corner corner--bl"></i><i class="corner corner--br"></i>
-              <span class="svc-stage__label mono" data-svc-label>[01] INDOOR · TBC</span>
+              <span class="svc-stage__label mono" data-svc-label>[01] MEGA · TBC</span>
               <span class="svc-stage__count mono"><b data-svc-count>01</b> / 06</span>
               <span class="svc-stage__bar"><i data-svc-bar></i></span>
             </div>
-            <p class="svc-stage__note mono" data-i18n="tbc.image">Illustrative image — AI generated</p>
           </div>
         </div>
-        <p class="tbc" data-i18n="tbc.services">Draft services list — confirm with Platinum Brothers</p>
       </div>
     </section>
 
-    <!-- 04 WORK -->
-    <section class="section work" id="work" data-section="04" aria-labelledby="work-title">
+    <!-- 04 MEASUREMENT (white band, navy card) -->
+    <section class="section section--light band-bottom measure" id="measurement" data-section="04" aria-labelledby="measure-title">
       <div class="container">
-        <div class="section__head">
-          <div>
-            <p class="index"><i class="px" aria-hidden="true"></i><span class="mono" data-scramble>[03]</span> <span class="mono" data-i18n="work.kicker">Selected work</span></p>
-            <h2 class="h2" id="work-title" data-split data-i18n="work.title">Campaigns on screen</h2>
+        <div class="measure__card on-dark">
+          <div class="measure__copy">
+            <p class="index"><i class="px" aria-hidden="true"></i><span class="mono" data-scramble>[03]</span> <span class="mono" data-i18n="measure.kicker">Measurement</span></p>
+            <h2 class="h2" id="measure-title" data-split data-i18n="measure.title">Measurement &amp; analytics</h2>
+            <p class="measure__lede" data-i18n="measure.lede">Campaigns come with measurable outcomes: real-world audience data turned into clear reports on who saw your brand, how often and for how long.</p>
+            <ul class="measure__chips" role="list" aria-label="Metrics reported — placeholders" data-i18n-attr="aria-label:measure.aria">
+              <li data-i18n="measure.m1">Total audience</li>
+              <li data-i18n="measure.m2">Unique audience</li>
+              <li data-i18n="measure.m3">Campaign reach</li>
+              <li data-i18n="measure.m4">Frequency / OTS</li>
+              <li data-i18n="measure.m5">Average visits</li>
+              <li data-i18n="measure.m6">Minimum ad viewed</li>
+            </ul>
+            <p class="measure__more"><a class="btn btn--primary btn--l magnetic" href="measurement.html"><span data-i18n="home.more.measure">Explore measurement</span><span class="btn__arrow" aria-hidden="true">→</span></a></p>
           </div>
-          <a class="btn btn--secondary btn--l magnetic" href="#contact"><span data-i18n="work.all">View all work</span><span class="btn__arrow" aria-hidden="true">→</span></a>
+          <figure class="measure__media">
+            <div class="measure__frame"><img src="assets/img/svc-reporting.jpg" alt="" width="1000" height="667" loading="lazy" decoding="async"></div>
+          </figure>
         </div>
-        <ul class="work__grid" role="list">
-          <li><article class="work-card" data-cursor="View"><div class="work-card__media"><img class="work-card__img" src="assets/img/work-facade.jpg" alt="" width="1200" height="805" loading="lazy" decoding="async"><span class="work-card__tag mono" data-i18n="work.illustrative">Illustrative — not a real campaign</span><i class="br br--tl"></i><i class="br br--tr"></i><i class="br br--br"></i><i class="br br--bl"></i><span class="work-card__chip" data-i18n="work.view">View case →</span></div><div class="work-card__meta"><h3 class="h3" data-i18n="work.ptitle">Project title — TBC</h3><span class="mono">[2026]</span></div><p class="work-card__info" data-i18n="work.pmeta">Client — TBC · Format — TBC · City — TBC</p></article></li>
-          <li><article class="work-card" data-cursor="View"><div class="work-card__media"><img class="work-card__img" src="assets/img/work-mall.jpg" alt="" width="1200" height="805" loading="lazy" decoding="async"><span class="work-card__tag mono" data-i18n="work.illustrative">Illustrative — not a real campaign</span><i class="br br--tl"></i><i class="br br--tr"></i><i class="br br--br"></i><i class="br br--bl"></i><span class="work-card__chip" data-i18n="work.view">View case →</span></div><div class="work-card__meta"><h3 class="h3" data-i18n="work.ptitle">Project title — TBC</h3><span class="mono">[2026]</span></div><p class="work-card__info" data-i18n="work.pmeta">Client — TBC · Format — TBC · City — TBC</p></article></li>
-          <li><article class="work-card" data-cursor="View"><div class="work-card__media"><img class="work-card__img" src="assets/img/work-gantry.jpg" alt="" width="1200" height="805" loading="lazy" decoding="async"><span class="work-card__tag mono" data-i18n="work.illustrative">Illustrative — not a real campaign</span><i class="br br--tl"></i><i class="br br--tr"></i><i class="br br--br"></i><i class="br br--bl"></i><span class="work-card__chip" data-i18n="work.view">View case →</span></div><div class="work-card__meta"><h3 class="h3" data-i18n="work.ptitle">Project title — TBC</h3><span class="mono">[2026]</span></div><p class="work-card__info" data-i18n="work.pmeta">Client — TBC · Format — TBC · City — TBC</p></article></li>
-          <li><article class="work-card" data-cursor="View"><div class="work-card__media"><img class="work-card__img" src="assets/img/work-metro.jpg" alt="" width="1200" height="805" loading="lazy" decoding="async"><span class="work-card__tag mono" data-i18n="work.illustrative">Illustrative — not a real campaign</span><i class="br br--tl"></i><i class="br br--tr"></i><i class="br br--br"></i><i class="br br--bl"></i><span class="work-card__chip" data-i18n="work.view">View case →</span></div><div class="work-card__meta"><h3 class="h3" data-i18n="work.ptitle">Project title — TBC</h3><span class="mono">[2026]</span></div><p class="work-card__info" data-i18n="work.pmeta">Client — TBC · Format — TBC · City — TBC</p></article></li>
-        </ul>
-        <p class="tbc" data-i18n="tbc.work">No case studies yet — placeholders only</p>
       </div>
     </section>
 
-    <!-- 05 WHY -->
-    <section class="section section--surface why" id="why" data-section="05" aria-labelledby="why-title">
+    <!-- 05 WHY (navy) -->
+    <section class="section why" id="why" data-section="05" aria-labelledby="why-title">
       <div class="container">
         <div class="section__head why__head">
           <div>
@@ -369,11 +377,10 @@
             <div class="why__text"><span class="why__idx mono">04</span><h3 class="h3" data-i18n="why.4.t">Measured and reported</h3><p data-i18n="why.4.d">Clear reporting after every campaign.</p><div class="why__kpi"><span class="why__kpi-v" data-scramble>[00]</span><span class="why__kpi-l mono" data-i18n="why.4.k">Hours to first report — TBC</span></div></div>
           </li>
         </ul>
-        <p class="tbc" data-i18n="tbc.whyfig">Draft copy and placeholder numbers — real figures to be supplied</p>
       </div>
     </section>
 
-    <!-- 06 PROCESS -->
+    <!-- 06 PROCESS (navy) -->
     <section class="section process" id="process" data-section="06" aria-labelledby="process-title">
       <div class="container">
         <p class="index"><i class="px" aria-hidden="true"></i><span class="mono" data-scramble>[05]</span> <span class="mono" data-i18n="process.kicker">Process</span></p>
@@ -387,25 +394,41 @@
             <li class="step"><span class="step__node" aria-hidden="true"></span><span class="step__num mono">04</span><h3 class="h3" data-i18n="process.4.t">Report</h3><p data-i18n="process.4.d">Proof of play and results after the campaign.</p></li>
           </ol>
         </div>
-        <p class="tbc" data-i18n="tbc.process">Draft process — confirm steps</p>
       </div>
     </section>
 
-    <!-- 07 CLIENTS -->
-    <section class="section section--surface clients" id="clients" data-section="07" aria-labelledby="clients-title">
+    <!-- 07 CASE STUDIES (white band) -->
+    <section class="section section--light band-top work" id="work" data-section="07" aria-labelledby="work-title">
       <div class="container">
         <div class="section__head">
           <div>
-            <p class="index"><i class="px" aria-hidden="true"></i><span class="mono" data-scramble>[06]</span> <span class="mono" data-i18n="clients.kicker">Clients</span></p>
-            <h2 class="h2" id="clients-title" data-split data-i18n="clients.title">Brands on our screens</h2>
+            <p class="index"><i class="px" aria-hidden="true"></i><span class="mono" data-scramble>[06]</span> <span class="mono" data-i18n="work.kicker">Case studies</span></p>
+            <h2 class="h2" id="work-title" data-split data-i18n="work.title">Results on screen</h2>
           </div>
-          <p class="tbc" data-i18n="tbc.logos">Logos shown only with permission — TBC</p>
+          <a class="btn btn--primary btn--l magnetic" href="case-studies.html"><span data-i18n="work.all">View all case studies</span><span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+        <ul class="work__grid work__grid--3" role="list">
+          <li><a class="work-card" href="case-study-1.html" data-cursor="View"><div class="work-card__media"><img class="work-card__img" src="assets/img/work-mall.jpg" alt="" width="1200" height="805" loading="lazy" decoding="async"><i class="br br--tl"></i><i class="br br--tr"></i><i class="br br--br"></i><i class="br br--bl"></i><span class="work-card__chip" data-i18n="work.view">View case →</span></div><div class="work-card__meta"><h3 class="h3" data-i18n="case.1.t">Mall audience study — TBC</h3><span class="mono">[2026]</span></div><p class="work-card__sum" data-i18n="case.1.d">A placeholder for a research study on how shoppers move through malls and where they stop.</p><p class="work-card__info" data-i18n="work.pmeta">Client — TBC · Format — TBC · City — TBC</p></a></li>
+          <li><a class="work-card" href="case-study-2.html" data-cursor="View"><div class="work-card__media"><img class="work-card__img" src="assets/img/work-facade.jpg" alt="" width="1200" height="805" loading="lazy" decoding="async"><i class="br br--tl"></i><i class="br br--tr"></i><i class="br br--br"></i><i class="br br--bl"></i><span class="work-card__chip" data-i18n="work.view">View case →</span></div><div class="work-card__meta"><h3 class="h3" data-i18n="case.2.t">Seasonal campaign — TBC</h3><span class="mono">[2026]</span></div><p class="work-card__sum" data-i18n="case.2.d">A placeholder for a campaign planned around a seasonal sales moment.</p><p class="work-card__info" data-i18n="work.pmeta">Client — TBC · Format — TBC · City — TBC</p></a></li>
+          <li><a class="work-card" href="case-study-3.html" data-cursor="View"><div class="work-card__media"><img class="work-card__img" src="assets/img/work-gantry.jpg" alt="" width="1200" height="805" loading="lazy" decoding="async"><i class="br br--tl"></i><i class="br br--tr"></i><i class="br br--br"></i><i class="br br--bl"></i><span class="work-card__chip" data-i18n="work.view">View case →</span></div><div class="work-card__meta"><h3 class="h3" data-i18n="case.3.t">Brand awareness campaign — TBC</h3><span class="mono">[2026]</span></div><p class="work-card__sum" data-i18n="case.3.d">A placeholder for a research-led campaign to build brand awareness.</p><p class="work-card__info" data-i18n="work.pmeta">Client — TBC · Format — TBC · City — TBC</p></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 08 CLIENTS (white band) -->
+    <section class="section section--light band-bottom clients" id="clients" data-section="08" aria-labelledby="clients-title">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="index"><i class="px" aria-hidden="true"></i><span class="mono" data-scramble>[07]</span> <span class="mono" data-i18n="clients.kicker">Clients</span></p>
+            <h2 class="h2" id="clients-title" data-split data-i18n="clients.title">Brands we’ve worked with</h2>
+          </div>
         </div>
         <ul class="logos" role="list" aria-label="Client logos — placeholders">
           <li>CLIENT LOGO</li><li>CLIENT LOGO</li><li>CLIENT LOGO</li><li>CLIENT LOGO</li><li>CLIENT LOGO</li><li>CLIENT LOGO</li>
           <li>CLIENT LOGO</li><li>CLIENT LOGO</li><li>CLIENT LOGO</li><li>CLIENT LOGO</li><li>CLIENT LOGO</li><li>CLIENT LOGO</li>
         </ul>
-        <figure class="quote">
+        <figure class="quote on-dark">
           <span class="quote__mark" aria-hidden="true">“</span>
           <blockquote class="h3" data-i18n="quote.text">Testimonial placeholder — an approved quote from a real client will go here. No testimonial has been written on the client’s behalf.</blockquote>
           <figcaption><span class="quote__avatar" aria-hidden="true"></span><span><b data-i18n="quote.name">Name — TBC</b><span class="caption" data-i18n="quote.role">Role, Company — TBC</span></span></figcaption>
@@ -413,11 +436,11 @@
       </div>
     </section>
 
-    <!-- 08 CONTACT -->
-    <section class="section contact" id="contact" data-section="08" aria-labelledby="contact-title">
+    <!-- 09 CONTACT (navy) -->
+    <section class="section contact" id="contact" data-section="09" aria-labelledby="contact-title">
       <div class="container contact__grid">
         <div class="contact__intro">
-          <p class="index"><i class="px" aria-hidden="true"></i><span class="mono" data-scramble>[07]</span> <span class="mono" data-i18n="contact.kicker">Start</span></p>
+          <p class="index"><i class="px" aria-hidden="true"></i><span class="mono" data-scramble>[08]</span> <span class="mono" data-i18n="contact.kicker">Start</span></p>
           <h2 class="display contact__title" id="contact-title" data-split data-i18n="contact.title">Let’s put your brand on screen.</h2>
           <p class="body-l" data-i18n="contact.lede">Tell us about your campaign — we’ll reply with formats, locations and next steps.</p>
           <dl class="contact__list">
@@ -426,7 +449,6 @@
             <div><dt class="mono" data-i18n="contact.whatsapp">WhatsApp</dt><dd>— TBC</dd></div>
             <div><dt class="mono" data-i18n="contact.address">Address</dt><dd>— TBC</dd></div>
           </dl>
-          <p class="tbc" data-i18n="tbc.contact">Contact details to be supplied</p>
         </div>
 
         <form class="form" data-form novalidate aria-labelledby="form-title">
@@ -456,14 +478,13 @@
             <i class="px px--l" aria-hidden="true"></i>
             <div><p class="ui" data-i18n="form.ok">Thank you — your enquiry is ready to send.</p><p class="caption" data-i18n="form.ok.note">Form destination is not connected yet (TBC), so nothing was sent.</p></div>
           </div>
-          <p class="tbc" data-i18n="tbc.form">Form destination (email / CRM) — TBC</p>
         </form>
       </div>
     </section>
   </main>
 
-  <!-- 09 FOOTER -->
-  <footer class="footer" data-section="09">
+  <!-- 10 FOOTER (navy) -->
+  <footer class="footer" data-section="10">
     <div class="container">
       <div class="footer__top">
         <div class="footer__brand">
@@ -471,9 +492,10 @@
           <p data-i18n="footer.tag">Digital screen media — indoor and outdoor.</p>
         </div>
         <div class="footer__cols">
-          <div><p class="mono footer__h" data-i18n="nav.services">Services</p><ul role="list"><li data-i18n="footer.s1">Indoor screens</li><li data-i18n="footer.s2">Outdoor billboards</li><li data-i18n="footer.s3">Campaign planning</li><li data-i18n="footer.s4">Content</li><li data-i18n="footer.s5">Reporting</li></ul></div>
-          <div><p class="mono footer__h" data-i18n="footer.company">Company</p><ul role="list"><li><a href="#about" data-i18n="nav.about">About</a></li><li><a href="#work" data-i18n="nav.work">Work</a></li><li><a href="#process" data-i18n="nav.process">Process</a></li></ul></div>
-          <div><p class="mono footer__h" data-i18n="nav.contact">Contact</p><ul role="list"><li data-i18n="footer.c1">Email — TBC</li><li data-i18n="footer.c2">Phone — TBC</li><li data-i18n="footer.c3">WhatsApp — TBC</li></ul></div>
+          <div><p class="mono footer__h" data-i18n="footer.offer">What we offer</p><ul role="list"><li><a href="channels.html" data-i18n="nav.channels">Channels</a></li><li><a href="formats.html" data-i18n="nav.formats">Formats</a></li><li><a href="measurement.html" data-i18n="nav.measurement">Measurement</a></li><li><a href="activation.html" data-i18n="nav.activation">In-mall activation</a></li><li><a href="case-studies.html" data-i18n="nav.work">Case studies</a></li></ul></div>
+          <div><p class="mono footer__h" data-i18n="footer.company">Company</p><ul role="list"><li><a href="about.html" data-i18n="nav.about">About us</a></li><li><a href="about-vision-2030.html" data-i18n="sub.about.vision">Vision 2030</a></li><li><a href="about-leadership.html" data-i18n="sub.about.leadership">Leadership</a></li><li><a href="careers.html" data-i18n="nav.careers">Careers</a></li><li><a href="contact.html" data-i18n="nav.contact">Contact us</a></li></ul></div>
+          <div><p class="mono footer__h" data-i18n="nav.contact">Contact us</p><ul role="list"><li data-i18n="footer.c1">Email — TBC</li><li data-i18n="footer.c2">Phone — TBC</li><li data-i18n="footer.c3">WhatsApp — TBC</li></ul></div>
+          <div><p class="mono footer__h" data-i18n="footer.follow">Follow us</p><ul role="list"><li data-i18n="footer.so1">Instagram — TBC</li><li data-i18n="footer.so2">LinkedIn — TBC</li><li data-i18n="footer.so3">X — TBC</li></ul></div>
         </div>
       </div>
       <div class="footer__bottom">

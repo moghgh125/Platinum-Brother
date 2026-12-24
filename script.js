@@ -1,7 +1,9 @@
 // Platinum Brothers — site behaviour
 // Progressive enhancement: the page is complete without JS; this layer adds motion,
 // the 3D hero, the language switch and form validation.
-import { AR, MSG } from './i18n.js';
+import { AR as AR_BASE, MSG } from './i18n.js';
+import { AR_PAGES } from './i18n-pages.js';
+const AR = { ...AR_BASE, ...AR_PAGES };
 
 const root = document.documentElement;
 const $ = (s, r = document) => r.querySelector(s);
@@ -50,7 +52,7 @@ function applyLang(next) {
   $$('[data-i18n-attr]').forEach((el) => {
     el.dataset.i18nAttr.split(',').forEach((pair) => { const [attr, key] = pair.split(':'); el.setAttribute(attr, ar ? AR[key] ?? EN_ATTR[key] : EN_ATTR[key]); });
   });
-  $$('.service').forEach((li) => { const cta = $('.service__cta', li); cta?.setAttribute('aria-label', `${t('enquire')} ${$('.service__title', li).textContent}`); });
+  $$('.service').forEach((li) => { const cta = $('.service__cta', li); cta?.setAttribute('aria-label', `${t('view')} ${$('.service__title', li).textContent}`); });
   const toggle = $('[data-lang-toggle]');
   toggle.setAttribute('aria-label', t('langLabel'));
   $$('[data-lang-opt]', toggle).forEach((o) => o.classList.toggle('is-active', o.dataset.langOpt === next));
@@ -288,7 +290,7 @@ function setupMotion() {
   });
 
   // Batched reveals
-  const groups = '.section__lede, .stat, .service, .work-card, .why__item, .step, .logos li, .quote, .contact__list > div, .form, .section .tbc, .footer__top > *, .footer__bottom';
+  const groups = '.section__lede, .stat, .service, .measure__lede, .measure__chips li, .measure__media, .work-card, .why__item, .step, .logos li, .quote, .contact__list > div, .form, .section .tbc, .footer__top > *, .footer__bottom';
   gsap.set(groups, { opacity: 0, y: 36 });
   ST.batch(groups, {
     start: 'top 90%', once: true,
@@ -507,7 +509,8 @@ function setupPointer() {
   // Cursor
   const cur = $('.cursor'), lab = $('[data-cursor-label]');
   const cx = gsap.quickTo(cur, 'x', { duration: 0.35, ease: 'power3' }), cy = gsap.quickTo(cur, 'y', { duration: 0.35, ease: 'power3' });
-  window.addEventListener('pointermove', (e) => { cx(e.clientX); cy(e.clientY); }, { passive: true });
+  cur.classList.add('is-hidden');
+  window.addEventListener('pointermove', (e) => { cur.classList.remove('is-hidden'); cx(e.clientX); cy(e.clientY); }, { passive: true });
   document.addEventListener('pointerleave', () => cur.classList.add('is-hidden'));
   document.addEventListener('pointerenter', () => cur.classList.remove('is-hidden'));
   document.addEventListener('pointerover', (e) => {

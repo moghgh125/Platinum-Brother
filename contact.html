@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact us — Platinum Brothers</title>
+  <meta name="description" content="Contact Platinum Brothers.">
+  <meta name="theme-color" content="#000736">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact us — Platinum Brothers">
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/icon-navy.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&family=Readex+Pro:wght@400;500&family=Space+Grotesk:wght@500&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="module" src="page.js"></script>
+</head>
+<body class="page">
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+  <div class="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__label mono" data-cursor-label></span></div>
+
+  <header class="nav" data-nav>
+    <div class="nav__inner container">
+      <a class="nav__logo" href="index.html" aria-label="Platinum Brothers — home">
+        <img src="assets/brand/wordmark-white.svg" alt="Platinum Brothers Company" width="140" height="54">
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <ul>
+          <li class="has-sub"><a href="about.html" data-i18n="nav.about">About us</a><div class="nav__sub"><ul><li><a href="about.html" data-i18n="sub.about.overview">Overview</a></li><li><a href="about-vision-2030.html" data-i18n="sub.about.vision">Vision 2030</a></li><li><a href="about-leadership.html" data-i18n="sub.about.leadership">Leadership</a></li></ul></div></li>
+          <li class="has-sub"><a href="channels.html" data-i18n="nav.channels">Channels</a><div class="nav__sub"><ul><li><a href="channels.html" data-i18n="sub.ch.indoor">Indoor</a></li><li><a href="channels-youth.html" data-i18n="sub.ch.youth">Youth</a></li><li><a href="channels-outdoor.html" data-i18n="sub.ch.outdoor">Outdoor</a></li></ul></div></li>
+          <li><a href="formats.html" data-i18n="nav.formats">Formats</a></li>
+          <li class="has-sub"><a href="measurement.html" data-i18n="nav.measurement">Measurement</a><div class="nav__sub"><ul><li><a href="measurement.html" data-i18n="sub.m.dashboard">Dashboard</a></li><li><a href="measurement-reporting.html" data-i18n="sub.m.reporting">Management &amp; reporting</a></li></ul></div></li>
+          <li><a href="case-studies.html" data-i18n="nav.work">Case studies</a></li>
+          <li class="has-sub"><a href="activation.html" data-i18n="nav.activation">In-mall activation</a><div class="nav__sub"><ul><li><a href="activation.html" data-i18n="sub.act.overview">Overview</a></li><li><a href="activation-gallery.html" data-i18n="sub.act.gallery">Gallery</a></li><li><a href="activation-360.html" data-i18n="sub.act.360">360° tour</a></li></ul></div></li>
+          <li><a href="careers.html" data-i18n="nav.careers">Careers</a></li>
+          <li><a href="contact.html" aria-current="page" data-i18n="nav.contact">Contact us</a></li>
+        </ul>
+      </nav>
+      <div class="nav__actions">
+        <button class="lang" type="button" data-lang-toggle aria-label="العربية — Switch to Arabic">
+          <span class="lang__opt" data-lang-opt="en">EN</span><span class="lang__opt" data-lang-opt="ar" lang="ar">عربي</span>
+        </button>
+        <a class="btn btn--primary btn--s nav__cta magnetic" href="contact.html"><span data-i18n="cta.plan">Plan a campaign</span><span class="btn__arrow" aria-hidden="true">→</span></a>
+        <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+          <span class="sr-only" data-i18n="a11y.menu">Menu</span><i></i><i></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" data-menu hidden>
+    <nav aria-label="Mobile">
+      <ol class="menu__list">
+        <li><a href="about.html"><span class="mono">[01]</span><span data-i18n="nav.about">About us</span></a><div class="menu__sub"><a href="about.html" data-i18n="sub.about.overview">Overview</a><a href="about-vision-2030.html" data-i18n="sub.about.vision">Vision 2030</a><a href="about-leadership.html" data-i18n="sub.about.leadership">Leadership</a></div></li>
+        <li><a href="channels.html"><span class="mono">[02]</span><span data-i18n="nav.channels">Channels</span></a><div class="menu__sub"><a href="channels.html" data-i18n="sub.ch.indoor">Indoor</a><a href="channels-youth.html" data-i18n="sub.ch.youth">Youth</a><a href="channels-outdoor.html" data-i18n="sub.ch.outdoor">Outdoor</a></div></li>
+        <li><a href="formats.html"><span class="mono">[03]</span><span data-i18n="nav.formats">Formats</span></a></li>
+        <li><a href="measurement.html"><span class="mono">[04]</span><span data-i18n="nav.measurement">Measurement</span></a><div class="menu__sub"><a href="measurement.html" data-i18n="sub.m.dashboard">Dashboard</a><a href="measurement-reporting.html" data-i18n="sub.m.reporting">Management &amp; reporting</a></div></li>
+        <li><a href="case-studies.html"><span class="mono">[05]</span><span data-i18n="nav.work">Case studies</span></a></li>
+        <li><a href="activation.html"><span class="mono">[06]</span><span data-i18n="nav.activation">In-mall activation</span></a><div class="menu__sub"><a href="activation.html" data-i18n="sub.act.overview">Overview</a><a href="activation-gallery.html" data-i18n="sub.act.gallery">Gallery</a><a href="activation-360.html" data-i18n="sub.act.360">360° tour</a></div></li>
+        <li><a href="careers.html"><span class="mono">[07]</span><span data-i18n="nav.careers">Careers</span></a></li>
+        <li><a href="contact.html" aria-current="page"><span class="mono">[08]</span><span data-i18n="nav.contact">Contact us</span></a></li>
+      </ol>
+    </nav>
+    <div class="menu__foot">
+      <a class="btn btn--primary btn--l btn--block" href="contact.html"><span data-i18n="cta.plan">Plan a campaign</span><span class="btn__arrow" aria-hidden="true">→</span></a>
+      <p class="caption" data-i18n="contact.short">Email — TBC · Phone — TBC</p>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="phead" id="top" aria-labelledby="ph-title">
+      <div class="container phead__grid">
+        <div class="phead__copy">
+          <nav class="crumbs mono" aria-label="Breadcrumb"><a href="index.html" data-i18n="crumb.home">Home</a><span aria-hidden="true">/</span><span data-i18n="nav.contact">Contact us</span></nav>
+          <h1 class="display phead__title" id="ph-title" data-split data-i18n="nav.contact">Contact us</h1>
+          <p class="body-l phead__lede" data-i18n="contact.lede">Tell us about your campaign — we’ll reply with formats, locations and next steps.</p>
+        </div>
+        <figure class="phead__media">
+          <div class="phead__frame"><img src="assets/img/hero2-facade.jpg" alt="" width="1376" height="768" fetchpriority="high" decoding="async" data-phead-img><span class="intro__scan" aria-hidden="true"></span><i class="corner corner--tr" aria-hidden="true"></i><i class="corner corner--br" aria-hidden="true"></i></div>
+        </figure>
+      </div>
+      <div class="container">
+      </div>
+    </section>
+
+    <section class="section section--light pg-sec band-top band-bottom">
+      <div class="container">
+        <div class="pg-contact">
+          <div><p class="index"><i class="px" aria-hidden="true"></i><span class="mono" data-i18n="p.con.k">Our details</span></p><h2 class="h2" data-split data-i18n="p.con.h">Talk to our team</h2>
+          <dl class="contact__list">
+            <div><dt class="mono" data-i18n="contact.email">Email</dt><dd>— TBC</dd></div>
+            <div><dt class="mono" data-i18n="contact.phone">Phone</dt><dd>— TBC</dd></div>
+            <div><dt class="mono" data-i18n="contact.whatsapp">WhatsApp</dt><dd>— TBC</dd></div>
+            <div><dt class="mono" data-i18n="contact.address">Address</dt><dd>— TBC</dd></div>
+          </dl></div>
+          <div class="map-ph"><span class="map-ph__pin" aria-hidden="true"></span><p class="mono" data-i18n="p.con.map">Map — office location TBC</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pg-sec pg-sec--dark contact">
+      <div class="container">
+        <div class="contact__grid">
+        <div class="contact__intro">
+          <p class="index"><i class="px" aria-hidden="true"></i><span class="mono" data-i18n="pg.enq.k">Get in touch</span></p>
+          <h2 class="display contact__title" data-split data-i18n="pg.enq.h">Let’s plan your next campaign.</h2>
+          <p class="body-l" data-i18n="pg.enq.l">Tell us what you have in mind — we’ll come back with formats, locations and next steps.</p>
+          
+        </div>
+        <form class="form" data-form novalidate aria-labelledby="form-title">
+          <h3 class="h3" id="form-title" data-i18n="form.title">Campaign enquiry</h3>
+          <div class="form__errors" data-form-errors role="alert" hidden></div>
+          <div class="form__row">
+            <div class="field"><label for="f-name" data-i18n="form.name">Full name</label><input id="f-name" name="name" type="text" autocomplete="name" required data-i18n-attr="placeholder:form.name.ph" placeholder="e.g. Sara Ahmed"><p class="field__msg" id="f-name-msg"></p></div>
+            <div class="field"><label for="f-company" data-i18n="form.company">Company</label><input id="f-company" name="company" type="text" autocomplete="organization" data-i18n-attr="placeholder:form.company.ph" placeholder="e.g. Your company"><p class="field__msg"></p></div>
+          </div>
+          <div class="form__row">
+            <div class="field"><label for="f-email" data-i18n="form.email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required dir="ltr" placeholder="name@company.com"><p class="field__msg" id="f-email-msg"></p></div>
+            <div class="field"><label for="f-phone" data-i18n="form.phone">Phone (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" dir="ltr" placeholder="+966 …"><p class="field__msg"></p></div>
+          </div>
+          <div class="field"><label for="f-type" data-i18n="form.type">Campaign type</label>
+            <select id="f-type" name="type" required>
+              <option value="" data-i18n="form.type.ph">Select…</option>
+              <option value="indoor" data-i18n="form.type.indoor">Indoor screens</option>
+              <option value="outdoor" data-i18n="form.type.outdoor">Outdoor billboards</option>
+              <option value="both" data-i18n="form.type.both">Indoor + outdoor</option>
+              <option value="activation" data-i18n="form.type.activation">In-mall activation</option>
+              <option value="unsure" data-i18n="form.type.unsure">Not sure yet</option>
+            </select><p class="field__msg" id="f-type-msg"></p></div>
+          <div class="field"><label for="f-msg" data-i18n="form.message">Tell us about the campaign</label><textarea id="f-msg" name="message" rows="4" data-i18n-attr="placeholder:form.message.ph" placeholder="Goals, timing, cities, budget range…"></textarea><p class="field__msg" data-i18n="form.reply">We reply within — TBC — working days.</p></div>
+          <label class="check"><input type="checkbox" name="consent" required id="f-consent"><span class="check__box" aria-hidden="true"></span><span data-i18n="form.consent">I agree to be contacted about this enquiry. Privacy policy — TBC</span></label>
+          <p class="field__msg" id="f-consent-msg"></p>
+          <button class="btn btn--primary btn--l magnetic" type="submit" data-submit><span data-i18n="form.submit">Send enquiry</span><span class="btn__arrow" aria-hidden="true">→</span></button>
+          <div class="form__success" data-form-success role="status" tabindex="-1" hidden>
+            <i class="px px--l" aria-hidden="true"></i>
+            <div><p class="ui" data-i18n="form.ok">Thank you — your enquiry is ready to send.</p><p class="caption" data-i18n="form.ok.note">Form destination is not connected yet (TBC), so nothing was sent.</p></div>
+          </div>
+        </form>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <img src="assets/brand/wordmark-white.svg" alt="Platinum Brothers Company" width="220" height="85" loading="lazy">
+          <p data-i18n="footer.tag">Digital screen media — indoor and outdoor.</p>
+        </div>
+        <div class="footer__cols">
+          <div><p class="mono footer__h" data-i18n="footer.offer">What we offer</p><ul role="list"><li><a href="channels.html" data-i18n="nav.channels">Channels</a></li><li><a href="formats.html" data-i18n="nav.formats">Formats</a></li><li><a href="measurement.html" data-i18n="nav.measurement">Measurement</a></li><li><a href="activation.html" data-i18n="nav.activation">In-mall activation</a></li><li><a href="case-studies.html" data-i18n="nav.work">Case studies</a></li></ul></div>
+          <div><p class="mono footer__h" data-i18n="footer.company">Company</p><ul role="list"><li><a href="about.html" data-i18n="nav.about">About us</a></li><li><a href="about-vision-2030.html" data-i18n="sub.about.vision">Vision 2030</a></li><li><a href="about-leadership.html" data-i18n="sub.about.leadership">Leadership</a></li><li><a href="careers.html" data-i18n="nav.careers">Careers</a></li><li><a href="contact.html" data-i18n="nav.contact">Contact us</a></li></ul></div>
+          <div><p class="mono footer__h" data-i18n="nav.contact">Contact us</p><ul role="list"><li data-i18n="footer.c1">Email — TBC</li><li data-i18n="footer.c2">Phone — TBC</li><li data-i18n="footer.c3">WhatsApp — TBC</li></ul></div>
+          <div><p class="mono footer__h" data-i18n="footer.follow">Follow us</p><ul role="list"><li data-i18n="footer.so1">Instagram — TBC</li><li data-i18n="footer.so2">LinkedIn — TBC</li><li data-i18n="footer.so3">X — TBC</li></ul></div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p class="caption" data-i18n="footer.copy">© 2026 Platinum Brothers Company. All rights reserved.</p>
+        <p class="caption"><span data-i18n="footer.legal">Privacy — TBC · Terms — TBC</span> · <a href="#top" data-i18n="footer.top">Back to top ↑</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
