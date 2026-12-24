@@ -316,7 +316,7 @@ function setupPointer() {
   if (ok) { gsap = window.gsap; ST = window.ScrollTrigger; }
   setupMotion();
   setupSmoothScroll();
-  setupPointer();
+  
   ST?.refresh();
   document.fonts?.ready.then(() => ST?.refresh());
 })();

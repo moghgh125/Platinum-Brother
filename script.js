@@ -282,15 +282,13 @@ function setupMotion() {
 
   // Stats: decode + line draw
   $$('.stat').forEach((s, i) => {
-    const v = $('[data-decode]', s); const final = v.textContent;
     ST.create({ trigger: s, start: 'top 88%', once: true, onEnter: () => {
-      setTimeout(() => scramble(v, final, 1100), i * 120);
       gsap.fromTo(s, { '--line': 0 }, { '--line': 1, duration: 1.4, delay: i * 0.12, ease: 'expo.out' });
     } });
   });
 
   // Batched reveals
-  const groups = '.section__lede, .stat, .service, .measure__lede, .measure__chips li, .measure__media, .work-card, .why__item, .step, .logos li, .quote, .contact__list > div, .form, .section .tbc, .footer__top > *, .footer__bottom';
+  const groups = '.section__lede, .about2__text, .about2__copy .btn, .about2__media, .stat, .channels__all, .measure__lede, .measure__chips, .measure__more, .measure__media, .case-card, .logos li, .cta2__lede, .cta2__btns, .cta2__contact, .footer__top > *, .footer__bottom';
   gsap.set(groups, { opacity: 0, y: 36 });
   ST.batch(groups, {
     start: 'top 90%', once: true,
@@ -329,8 +327,8 @@ function setupMotion() {
   });
 
   // Process line + step states
-  const track = $('[data-process]'); const steps = $$('.step', track);
-  ST.create({ trigger: track, start: 'top 72%', end: 'bottom 55%', scrub: 0.5, onUpdate: (self) => {
+  const track = $('[data-process]'); const steps = track ? $$('.step', track) : [];
+  if (track) ST.create({ trigger: track, start: 'top 72%', end: 'bottom 55%', scrub: 0.5, onUpdate: (self) => {
     const p = self.progress; track.style.setProperty('--p', p.toFixed(3));
     steps.forEach((s, i) => {
       const at = i / steps.length;
@@ -340,7 +338,10 @@ function setupMotion() {
   } });
 
   // Parallax on section media placeholders
-  $$('.work-card__media').forEach((m) => gsap.fromTo(m, { backgroundPosition: '0px 0px, 50% 20%' }, { backgroundPosition: '0px 60px, 50% 80%', ease: 'none', scrollTrigger: { trigger: m, start: 'top bottom', end: 'bottom top', scrub: true } }));
+  $$('.panel__word').forEach((w) => gsap.fromTo(w, { '--track': '0.06em' }, { '--track': '-0.055em', ease: 'none', scrollTrigger: { trigger: w, start: 'top 95%', end: 'top 50%', scrub: 0.6 } }));
+  $$('.panel__media img').forEach((im) => gsap.fromTo(im, { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: im.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+  $$('.panel__copy').forEach((c) => gsap.fromTo(c, { y: 50 }, { y: -50, ease: 'none', scrollTrigger: { trigger: c.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+  $$('.about2__media img').forEach((im) => gsap.fromTo(im, { yPercent: -4, scale: 1.08 }, { yPercent: 4, scale: 1.08, ease: 'none', scrollTrigger: { trigger: im.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
 }
 
 /* ============================================================ navigation */
@@ -359,17 +360,19 @@ function setupNav() {
 
   // Active section + progress rail
   const rail = $('[data-rail]'), railNum = $('[data-rail-num]'), railFill = $('[data-rail-fill]');
+  const hasRail = !!(rail && railNum && railFill);
   const sections = $$('[data-section]');
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
       const id = e.target.id; const n = e.target.dataset.section;
-      if (railNum.textContent !== n) scramble(railNum, n, 300);
+      if (hasRail && railNum.textContent !== n) scramble(railNum, n, 300);
       links.forEach((a) => (a.getAttribute('href') === `#${id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   sections.forEach((s) => io.observe(s));
   const onRail = () => {
+    if (!hasRail) return;
     const max = document.documentElement.scrollHeight - innerHeight;
     railFill.parentElement.style.setProperty('--p', (window.scrollY / Math.max(1, max)).toFixed(3));
     rail.classList.toggle('is-visible', window.scrollY > innerHeight * 0.9);
@@ -605,6 +608,39 @@ function setupLangToggle() {
   window.addEventListener('resize', positionLangPill);
 }
 
+/* ------------------------------------------- Our channels: panel entrances */
+// Each panel plays once: the photo rises out of a mask while it zooms back, a soft light sweeps the
+// screen, the small label line grows, the sentence settles and the format rows draw in one by one.
+function setupChannels() {
+  const panels = $$('.channels .panel');
+  if (!panels.length || !gsap || !ST || reduced) return;
+  panels.forEach((p) => {
+    const media = $('.panel__media', p), img = $('img', media);
+    const kind = $('.panel__kind', p), lede = $('.panel__lede', p), label = $('.panel__label', p);
+    const rows = $$('.panel__formats li', p), link = $('.panel__link', p);
+    const r = () => getComputedStyle(media).borderTopLeftRadius;
+    gsap.set(media, { clipPath: `inset(100% 0% 0% 0% round ${r()})` });
+    gsap.set(img, { scale: 1.32 });
+    gsap.set([kind, lede, label, link], { autoAlpha: 0, y: 18 });
+    gsap.set(kind, { '--kw': '0px' });
+    gsap.set(rows, { clipPath: 'inset(0% 100% 0% 0%)' });
+    ST.create({ trigger: p, start: 'top 78%', once: true, onEnter: () => {
+      const rtl = root.dir === 'rtl';
+      gsap.set(rows, { clipPath: rtl ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)' });
+      gsap.timeline({ defaults: { ease: 'expo.out' } })
+        .to(media, { clipPath: `inset(0% 0% 0% 0% round ${r()})`, duration: 1.5 }, 0)
+        .to(img, { scale: 1.1, duration: 2.2 }, 0)
+        .fromTo(media, { '--sheen': '-130%' }, { '--sheen': '130%', duration: 1.8, ease: 'power2.inOut' }, 0.7)
+        .to(kind, { autoAlpha: 1, y: 0, duration: 1 }, 0.15)
+        .to(kind, { '--kw': '28px', duration: 1.2 }, 0.3)
+        .to(lede, { autoAlpha: 1, y: 0, duration: 1.2 }, 0.45)
+        .to(label, { autoAlpha: 1, y: 0, duration: 1 }, 0.6)
+        .to(rows, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, stagger: 0.09, ease: 'power3.out' }, 0.7)
+        .to(link, { autoAlpha: 1, y: 0, duration: 1 }, 0.95 + rows.length * 0.09);
+    } });
+  });
+}
+
 /* ==================================================================== boot */
 (async function boot() {
   applyLang(initialLang());
@@ -623,10 +659,10 @@ function setupLangToggle() {
   await gsapReady;
   setupServices();
   setupMotion();
+  setupChannels();
   setupIntroMedia();
   setupWhy();
   setupSmoothScroll();
-  setupPointer();
 
   await runPreloader([gsapReady, posterReady, fontsReady, heroReady]);
   await Promise.race([heroReady, sleep(200)]);
