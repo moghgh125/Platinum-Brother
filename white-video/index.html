@@ -106,41 +106,30 @@
         <div class="hx-media" data-hx-media>
           <video class="hx-layer hx-layer--film" data-clip="film" data-start="0" data-end="30.5" muted playsinline preload="auto" poster="../assets/video/wave-hero-poster.jpg" aria-hidden="true"><source src="../assets/video/wave-hero.mp4" type="video/mp4"></video>
           <img class="hx-layer" data-clip="indoor" src="../assets/img/wave/wave-mall-screens.jpg" alt="" decoding="async" data-hx-poster>
-          <img class="hx-layer hx-layer--youth" data-clip="youth" src="../assets/img/wave/wave-gym-screen.jpg" alt="" decoding="async">
           <img class="hx-layer" data-clip="outdoor" src="../assets/img/wave/wave-billboard-day.jpg" alt="" decoding="async">
         </div>
         <div class="hx9__shade" aria-hidden="true"></div>
 
         <div class="hx9__top container" data-hx-fade>
           <p class="hx9__now mono"><i class="hx9__dot" aria-hidden="true"></i><span data-i18n="hx.now">Now playing</span><span aria-hidden="true">·</span><b data-hx-now>01 Film</b></p>
-          <ol class="hx9__index mono" aria-hidden="true">
-            <li data-hx-idx><span>01</span> <span data-i18n="hx.film">Film</span></li>
-            <li data-hx-idx><span>02</span> <span data-i18n="sub.ch.indoor">Indoor</span></li>
-            <li data-hx-idx><span>03</span> <span data-i18n="sub.ch.youth">Youth</span></li>
-            <li data-hx-idx><span>04</span> <span data-i18n="sub.ch.outdoor">Outdoor</span></li>
-          </ol>
+          <div class="hx9__index mono" role="tablist" aria-label="Hero clips" data-i18n-attr="aria-label:hx.clips">
+            <button class="hx9__clip" type="button" role="tab" data-hx-tab data-hx-idx><span>01</span> <span data-i18n="hx.film">Film</span></button>
+            <button class="hx9__clip" type="button" role="tab" data-hx-tab data-hx-idx><span>02</span> <span data-i18n="sub.ch.indoor">Indoor</span></button>
+            <button class="hx9__clip" type="button" role="tab" data-hx-tab data-hx-idx><span>03</span> <span data-i18n="sub.ch.outdoor">Outdoor</span></button>
+          </div>
         </div>
 
         <div class="hx9__copy container" data-hx-copy>
           <p class="hx9__kicker mono reveal-up" data-i18n="hero.kicker">[ Digital screen media ]</p>
           <h1 class="display hero__title hx9__title" id="hero-title" data-split data-accent="pixel,|بكسل" data-i18n="hero.title">Every pixel, placed with purpose.</h1>
           <p class="body-l hx9__sub reveal-up" data-i18n="hero.sub">We plan digital screen campaigns down to the slot, the screen and the second.</p>
-          <div class="hx9__time reveal-up" aria-hidden="true"><span class="hx9__bar" data-hx-bar><i></i></span><span class="mono" data-hx-time>0:00 / 0:09</span></div>
-        </div>
-
-        <div class="hx9__dockwrap" data-hx-dock>
-          <div class="hx9__dock reveal-up">
-            <div class="hx9__tabs" role="tablist" aria-label="Hero clips" data-i18n-attr="aria-label:hx.clips">
-              <button class="hx-tab" type="button" role="tab" data-hx-tab><img src="../assets/video/wave-hero-thumb.jpg" alt="" width="56" height="40"><span class="hx-tab__txt"><span class="mono">01</span><span data-i18n="hx.film">Film</span></span><span class="hx-tab__bar"><i></i></span></button>
-              <button class="hx-tab" type="button" role="tab" data-hx-tab><img src="../assets/img/wave/wave-mall-screens.jpg" alt="" width="56" height="40"><span class="hx-tab__txt"><span class="mono">02</span><span data-i18n="sub.ch.indoor">Indoor</span></span><span class="hx-tab__bar"><i></i></span></button>
-              <button class="hx-tab" type="button" role="tab" data-hx-tab><img src="../assets/img/wave/wave-gym-screen.jpg" alt="" width="56" height="40"><span class="hx-tab__txt"><span class="mono">03</span><span data-i18n="sub.ch.youth">Youth</span></span><span class="hx-tab__bar"><i></i></span></button>
-              <button class="hx-tab" type="button" role="tab" data-hx-tab><img src="../assets/img/wave/wave-billboard-day.jpg" alt="" width="56" height="40"><span class="hx-tab__txt"><span class="mono">04</span><span data-i18n="sub.ch.outdoor">Outdoor</span></span><span class="hx-tab__bar"><i></i></span></button>
-            </div>
-            <div class="hx9__ctas">
-              <a class="btn btn--primary btn--l" href="#contact"><span data-i18n="cta.plan">Plan a campaign</span><span class="btn__arrow" aria-hidden="true">→</span></a>
-              <a class="btn btn--secondary btn--l" href="#work"><span data-i18n="cta.work">See our work</span><span class="btn__arrow" aria-hidden="true">→</span></a>
-              <button class="hx-pause" type="button" data-hx-pause aria-pressed="false" aria-label="Pause or play the hero film" data-i18n-attr="aria-label:hx.pause"><i></i><i></i></button>
-            </div>
+          <div class="hx9__ctas reveal-up">
+            <a class="btn btn--primary btn--l hx9__cta" href="#contact"><span data-i18n="cta.plan">Plan a campaign</span><span class="btn__arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--secondary btn--l hx9__ghost" href="#work"><span data-i18n="cta.work">See our work</span><span class="btn__arrow" aria-hidden="true">→</span></a>
+          </div>
+          <div class="hx9__time reveal-up">
+            <button class="hx-pause" type="button" data-hx-pause aria-pressed="false" aria-label="Pause or play the hero film" data-i18n-attr="aria-label:hx.pause"><i></i><i></i></button>
+            <span class="hx9__bar" data-hx-bar aria-hidden="true"><i></i></span><span class="mono" data-hx-time aria-hidden="true">0:00 / 0:30</span>
           </div>
         </div>
       </div>

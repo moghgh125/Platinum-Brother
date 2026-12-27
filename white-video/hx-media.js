@@ -35,6 +35,7 @@ export function createClips({ root, durations = [], tabs = [], bars = [], timeEl
     i = (n + layers.length) % layers.length; t = 0;
     layers.forEach((l) => l.classList.remove('is-was'));
     if (prev !== layers[i]) prev.classList.add('is-was');            // keeps its zoom while it fades out
+    if (video && layers[i] === video && prev !== video) video.currentTime = vStart;   // the film always starts from the top
     layers.forEach((l, k) => {
       const on = k === i;
       if (on && l.tagName === 'IMG') { l.classList.remove('is-on'); void l.offsetWidth; }   // restart the zoom

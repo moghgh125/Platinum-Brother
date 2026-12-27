@@ -12,9 +12,8 @@ if (sec) {
   const label = (i) => (idx[i] ? idx[i].textContent.trim().replace(/\s+/g, ' ') : '');
   const clips = createClips({
     root: $('[data-hx-media]', sec),
-    durations: [9, 6, 6, 6],
+    durations: [30, 7, 7],          // the whole film (its safe 30 s), then Indoor, then Outdoor
     tabs: $$('[data-hx-tab]', sec),
-    bars: idx,
     timeEl: $('[data-hx-time]', sec),
     barEl: $('[data-hx-bar]', sec),
     pauseBtn: $('[data-hx-pause]', sec),
@@ -30,14 +29,14 @@ if (sec) {
   // Language switch: refresh the "now playing" label
   new MutationObserver(() => requestAnimationFrame(() => { now.textContent = label(clips.index); })).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
-  // Scroll: the film shrinks into a card and drifts down while the next section covers it
+  // Scroll: the film stays behind (slow parallax, gentle zoom-out) while the white sheet rises over it
   const g = window.gsap, ST = window.ScrollTrigger;
   if (g && ST && !clips.reduced) {
     g.registerPlugin(ST);
     g.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom top', scrub: 0.6 } })
-      .to('[data-hx-frame]', { scale: 0.9, yPercent: 22, borderRadius: 44, ease: 'none' }, 0)
+      .to('[data-hx-frame]', { yPercent: 38, ease: 'none' }, 0)
+      .fromTo('[data-hx-media]', { scale: 1.06 }, { scale: 1, ease: 'none' }, 0)
       .to('[data-hx-copy]', { yPercent: -26, opacity: 0, ease: 'power1.in', duration: 0.7 }, 0)
-      .to('[data-hx-fade]', { opacity: 0, ease: 'power1.in', duration: 0.5 }, 0)
-      .to('[data-hx-dock]', { y: 40, opacity: 0, ease: 'power1.in', duration: 0.6 }, 0);
+      .to('[data-hx-fade]', { opacity: 0, ease: 'power1.in', duration: 0.5 }, 0);
   }
 }
