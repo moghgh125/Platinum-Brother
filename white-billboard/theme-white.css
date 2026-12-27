@@ -1,0 +1,156 @@
+/* =========================================================================
+   Platinum Brothers — White version (loaded after style.css)
+   Every section is white or a pale blue-grey tint. Navy is used for text,
+   lines and buttons; cyan only for small fills, dots and lines.
+   ========================================================================= */
+
+:root {
+  --tint: #F3F6FB;
+  --tint-2: #EAF0F8;
+  --ink-muted: #4F5E69;          /* 6.6:1 on white */
+  --line-light: #DCE3EC;
+  --ink-accent: #010F7A;         /* text accent on white (cyan text is unreadable on white) */
+
+  --color-bg-page: #FFFFFF;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-elevated: var(--tint);
+  --color-text: var(--navy-deep);
+  --color-text-muted: var(--ink-muted);
+  --color-accent: var(--ink-accent);
+  --color-border: var(--line-light);
+  --btn-primary-bg: var(--navy-deep);
+  --btn-primary-fg: #FFFFFF;
+  color-scheme: light;
+}
+
+/* Islands that used to be navy follow the white tokens too */
+.on-dark {
+  --color-bg-page: #FFFFFF; --color-bg-surface: #FFFFFF; --color-bg-elevated: var(--tint);
+  --color-text: var(--navy-deep); --color-text-muted: var(--ink-muted); --color-accent: var(--ink-accent); --color-border: var(--line-light);
+  color-scheme: light;
+}
+.section--light { background: #FFFFFF; }
+
+/* ------------------------------------------------------------- Buttons */
+.btn--primary:focus-visible { outline-color: var(--navy-brand); }
+.btn--primary:hover { box-shadow: 0 0 0 6px rgb(1 15 122 / .08), 0 14px 34px -12px rgb(1 12 81 / .55); }
+.btn--secondary, .section--light .btn--secondary, .hero .btn--secondary { border-color: rgb(1 12 81 / .24); color: var(--navy-deep); background: transparent; }
+.btn--secondary:hover, .section--light .btn--secondary:hover { border-color: var(--navy-brand); color: var(--navy-brand); background: rgb(1 15 122 / .04); }
+.hero .btn--secondary { background: rgb(255 255 255 / .6); }
+.chip { border-color: rgb(1 12 81 / .18); }
+.px { box-shadow: 0 0 0 1px rgb(1 15 122 / .12); }
+
+/* ------------------------------------------------------------- Nav + menu */
+.nav.is-scrolled { background: rgb(255 255 255 / .86); border-color: var(--line-light); box-shadow: 0 10px 30px -24px rgb(1 12 81 / .5); }
+.nav__links a:hover, .nav__links a[aria-current="true"], .nav__links a[aria-current="page"] { color: var(--navy-deep); }
+.lang { border-color: rgb(1 12 81 / .18); }
+.lang::before { background: rgb(1 12 81 / .08); }
+.lang .is-active { color: var(--navy-deep); }
+.lang:hover { border-color: var(--navy-brand); }
+.nav__menu { border-color: rgb(1 12 81 / .2); }
+.nav__menu i { background: var(--navy-deep); }
+.nav__sub ul { background: rgb(255 255 255 / .98); border-color: var(--line-light); box-shadow: 0 24px 60px -28px rgb(1 12 81 / .45); }
+.nav__sub a { color: var(--ink-muted); }
+.nav__sub a:hover, .nav__sub a:focus-visible, .nav__sub a[aria-current="page"] { background: rgb(1 15 122 / .05); color: var(--navy-deep); }
+.nav__sub a[aria-current="page"] { box-shadow: inset 2px 0 0 var(--navy-brand); }
+.menu { background: #FFFFFF; }
+.menu__list .mono, .menu__list a[aria-current="page"] > span:last-child { color: var(--ink-accent); }
+.menu__list .menu__sub a { border-color: var(--line-light); color: var(--ink-muted); }
+.menu__list .menu__sub a[aria-current="page"] { border-color: var(--navy-brand); color: var(--navy-deep); }
+.rail { background: rgb(255 255 255 / .8); }
+.rail__track { background: rgb(1 12 81 / .12); }
+.rail__num { color: var(--ink-accent); }
+
+/* ------------------------------------------------------------- Preloader */
+.preloader { background: #FFFFFF; }
+.preloader__track { stroke: rgb(1 12 81 / .1); }
+.preloader__arc { stroke: var(--navy-deep); }
+.preloader__bar { background: rgb(1 12 81 / .12); }
+
+/* ------------------------------------------------------------- Hero */
+.hero__poster { display: none; }      /* the poster is a dark render; without 3D the hero is plain white */
+.hero__vignette {
+  background:
+    linear-gradient(90deg, #FFFFFF 0%, rgb(255 255 255 / .94) 30%, rgb(255 255 255 / 0) 58%),
+    linear-gradient(0deg, #FFFFFF 0%, rgb(255 255 255 / 0) 24%),
+    linear-gradient(180deg, rgb(255 255 255 / .7) 0%, rgb(255 255 255 / 0) 18%);
+}
+[dir="rtl"] .hero__vignette {
+  background:
+    linear-gradient(270deg, #FFFFFF 0%, rgb(255 255 255 / .94) 30%, rgb(255 255 255 / 0) 58%),
+    linear-gradient(0deg, #FFFFFF 0%, rgb(255 255 255 / 0) 24%),
+    linear-gradient(180deg, rgb(255 255 255 / .7) 0%, rgb(255 255 255 / 0) 18%);
+}
+.hero__grid i, .hero__grid i:first-child, [dir="rtl"] .hero__grid i:first-child { border-color: rgb(1 12 81 / .05); }
+.split-word--accent .split-char, .split-word--accent .split-inner { background: linear-gradient(180deg, #1F5BFF 5%, var(--navy-brand) 90%); -webkit-background-clip: text; background-clip: text; }
+.split-word--outline .split-char, .split-word--outline .split-inner { -webkit-text-stroke-color: var(--navy-deep); }
+.hero__step { color: var(--ink-accent); }
+.hero__index .hero__step { border-color: rgb(1 12 81 / .16); }
+.hero__sub { color: var(--ink-muted); }
+.hero__hud::before { background: var(--line-light); }
+.hero__hud b { color: var(--ink-accent); }
+.spec__label { color: var(--navy-deep); background: rgb(255 255 255 / .82); border-color: rgb(1 15 122 / .28); }
+.spec__dot { background: rgb(1 233 253 / .4); border-color: var(--navy-brand); }
+.spec__line { background: var(--navy-brand); }
+.hero__end-tag { color: var(--navy-deep); }
+
+/* ------------------------------------------------------------- Home sections */
+.about2__media, .panel__media, .case-card__media { background: var(--tint); }
+.about2 { background: #FFFFFF; }
+.stat { border-color: var(--line-light); }
+
+/* Measurement: the navy card becomes a pale tinted card */
+.measure__card { background: radial-gradient(80% 80% at 100% 0%, rgb(1 233 253 / .12), transparent 60%), var(--tint); border: 1px solid var(--line-light); }
+.measure__card::before { background-image: radial-gradient(rgb(1 12 81 / .1) 1px, transparent 1.2px); }
+.measure__chips li { color: var(--navy-deep); background: #FFFFFF; border-color: var(--line-light); }
+.measure__chips li::before { box-shadow: 0 0 0 3px rgb(1 233 253 / .25); background: var(--navy-brand); }
+.measure__chips li:hover { background: #FFFFFF; border-color: var(--navy-brand); }
+.measure__frame { border-color: var(--line-light); box-shadow: 0 30px 60px -34px rgb(1 12 81 / .45); }
+
+.logos li { border-color: rgb(1 12 81 / .2); background: var(--tint); color: var(--slate-500); }
+.logos li:hover { border-color: var(--navy-brand); color: var(--navy-deep); background: #FFFFFF; }
+.quote.on-dark, .sheet-card--dark { background: var(--tint); border: 1px solid var(--line-light); }
+.quote__mark { color: var(--ink-accent); }
+
+/* Closing call to action stays white; the pale footer below closes the page */
+.cta2 { background: #FFFFFF; }
+
+/* ------------------------------------------------------------- Footer */
+.footer { background: var(--tint); }
+.footer__h { color: var(--ink-accent); }
+.footer__cols a:hover, .footer__bottom a:hover { color: var(--navy-brand); }
+
+/* ------------------------------------------------------------- Forms */
+.field input, .field select, .field textarea { color: var(--navy-deep); background: #FFFFFF; }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: rgb(1 12 81 / .35); }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--navy-brand); box-shadow: 0 0 0 1px var(--navy-brand); }
+.check__box { border-color: rgb(1 12 81 / .4); }
+
+/* ------------------------------------------------------------- Inner pages */
+.phead { background: radial-gradient(60% 80% at 88% 0%, rgb(1 233 253 / .14), transparent 62%), #FFFFFF; }
+.phead::before { background-image: linear-gradient(rgb(1 12 81 / .05) 1px, transparent 1px), linear-gradient(90deg, rgb(1 12 81 / .05) 1px, transparent 1px); }
+.phead__frame { background: var(--tint); }
+.phead__frame::after, [dir="rtl"] .phead__frame::after { background: none; }
+.phead__note { color: var(--ink-muted); }
+.crumbs a:hover, .crumbs > :last-child { color: var(--ink-accent); }
+.subnav a { border-color: rgb(1 12 81 / .18); color: var(--ink-muted); }
+.subnav a:hover { border-color: var(--navy-brand); color: var(--navy-deep); }
+.subnav a[aria-current="page"] { background: var(--navy-deep); border-color: var(--navy-deep); color: #FFFFFF; }
+.pg-stats { background: radial-gradient(70% 90% at 100% 0%, rgb(1 233 253 / .12), transparent 60%), var(--tint); border: 1px solid var(--line-light); }
+.loc-table td, .loc-totals p { color: var(--ink-muted); }
+.loc-totals b { color: var(--ink-accent); }
+.dash { background: radial-gradient(60% 70% at 100% 0%, rgb(1 233 253 / .12), transparent 60%), var(--tint); border: 1px solid var(--line-light); }
+.dash__bar { border-color: var(--line-light); color: var(--ink-muted); }
+.dash__dots i { background: rgb(1 12 81 / .16); }
+.dash__tile, .dash__chart { background: #FFFFFF; border-color: var(--line-light); }
+.dash__l, .dash__foot { color: var(--ink-muted); }
+.map-ph { color: var(--ink-muted); background: radial-gradient(circle at 50% 45%, rgb(1 233 253 / .18), transparent 45%), linear-gradient(rgb(1 12 81 / .06) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, rgb(1 12 81 / .06) 1px, transparent 1px) 0 0 / 40px 40px, var(--tint); }
+.why__idx, .service__idx, .svc-stage__count b, .step.is-active .step__num, .step.is-done .step__num { color: var(--ink-accent); }
+
+/* ------------------------------------------------------------- Phones */
+@media (max-width: 767px) {
+  .hero__vignette, [dir="rtl"] .hero__vignette {
+    background: linear-gradient(180deg, #FFFFFF 0%, rgb(255 255 255 / .9) 38%, rgb(255 255 255 / 0) 62%), linear-gradient(0deg, #FFFFFF 0%, rgb(255 255 255 / 0) 22%) !important;
+  }
+}
+.dash__live { color: var(--navy-deep); background: #FFFFFF; border-color: rgb(1 15 122 / .25); }
