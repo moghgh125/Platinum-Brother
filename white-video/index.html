@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@500&family=Readex+Pro:wght@400;500&family=Space+Grotesk:wght@500&display=swap">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="theme-white.css">
+  <link rel="stylesheet" href="home-plus.css">
   <link rel="stylesheet" href="hx9.css">
 
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
@@ -27,6 +28,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <script type="module" src="script.js"></script>
+  <script type="module" src="home-plus.js"></script>
   <script type="module" src="hx9.js"></script>
 </head>
 <body class="calm">
@@ -147,10 +149,10 @@
           <figure class="about2__media"><img src="../assets/img/wave/wave-mall-atrium.jpg" alt="" width="1600" height="1200" loading="lazy" decoding="async"></figure>
         </div>
         <ul class="stats stats--calm" role="list">
-          <li class="stat"><span class="stat__value">[00]+</span><span class="stat__label" data-i18n="stat.cities">Cities — TBC</span></li>
-          <li class="stat"><span class="stat__value">[00]+</span><span class="stat__label" data-i18n="stat.malls">Shopping malls — TBC</span></li>
-          <li class="stat"><span class="stat__value">[00]+</span><span class="stat__label" data-i18n="stat.formats">Formats — TBC</span></li>
-          <li class="stat"><span class="stat__value">[00]+</span><span class="stat__label" data-i18n="stat.touch">Touch points — TBC</span></li>
+          <li class="stat"><span class="stat__value" data-count="12" data-suffix="+">12+</span><span class="stat__label" data-i18n="stat.cities">Cities</span></li>
+          <li class="stat"><span class="stat__value" data-count="45" data-suffix="+">45+</span><span class="stat__label" data-i18n="stat.malls">Shopping malls</span></li>
+          <li class="stat"><span class="stat__value" data-count="7">7</span><span class="stat__label" data-i18n="stat.formats">Formats</span></li>
+          <li class="stat"><span class="stat__value" data-count="1200" data-suffix="+">1,200+</span><span class="stat__label" data-i18n="stat.touch">Touch points</span></li>
         </ul>
       </div>
     </section>
@@ -196,25 +198,37 @@
     </section>
 
     <!-- 04 MEASUREMENT (white, navy card) -->
-    <section class="section section--light measure" id="measurement" data-section="04" aria-labelledby="measure-title">
-      <div class="container">
-        <div class="measure__card on-dark">
-          <div class="measure__copy">
-            <h2 class="h2" id="measure-title" data-split data-i18n="measure.title">Measurement &amp; analytics</h2>
-            <p class="measure__lede" data-i18n="measure.lede">Campaigns come with measurable outcomes: real-world audience data turned into clear reports on who saw your brand, how often and for how long.</p>
-            <ul class="measure__chips" role="list" aria-label="Metrics reported — placeholders" data-i18n-attr="aria-label:measure.aria">
-              <li data-i18n="measure.m1">Total audience</li>
-              <li data-i18n="measure.m2">Unique audience</li>
-              <li data-i18n="measure.m3">Campaign reach</li>
-              <li data-i18n="measure.m4">Frequency / OTS</li>
-              <li data-i18n="measure.m5">Average visits</li>
-              <li data-i18n="measure.m6">Minimum ad viewed</li>
-            </ul>
-            <p class="measure__more"><a class="btn btn--primary btn--l" href="measurement.html"><span data-i18n="home.more.measure">Explore measurement</span><span class="btn__arrow" aria-hidden="true">→</span></a></p>
+    <section class="section section--light measure mx" id="measurement" data-section="04" aria-labelledby="measure-title">
+      <div class="container mx__grid">
+        <div class="mx__copy">
+          <p class="mono mx__kicker"><i class="px" aria-hidden="true"></i><span data-i18n="nav.measurement">Measurement</span></p>
+          <h2 class="h2" id="measure-title" data-split data-i18n="measure.title">Measurement &amp; analytics</h2>
+          <p class="measure__lede" data-i18n="measure.lede">Campaigns come with measurable outcomes: real-world audience data turned into clear reports on who saw your brand, how often and for how long.</p>
+          <p class="measure__more"><a class="btn btn--primary btn--l" href="measurement.html"><span data-i18n="home.more.measure">Explore measurement</span><span class="btn__arrow" aria-hidden="true">→</span></a></p>
+        </div>
+
+        <div class="mx__board" data-mx-board>
+          <div class="mx__bar">
+            <span class="mx__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="mono mx__title" data-i18n="mx.report">Campaign report</span>
+            <span class="mono mx__live"><i aria-hidden="true"></i><span data-i18n="mx.sample">Sample data</span></span>
           </div>
-          <figure class="measure__media">
-            <div class="measure__frame"><img src="../assets/img/wave/wave-analytics.jpg" alt="" width="1556" height="1046" loading="lazy" decoding="async"></div>
-          </figure>
+          <div class="mx__chart">
+            <div class="mx__chart-head">
+              <span class="mx__chart-title" data-i18n="mx.hourly">Audience by hour</span>
+              <span class="mono mx__chart-peak"><span data-i18n="mx.peak">Peak</span> 19:00</span>
+            </div>
+            <div class="mx__plot" aria-hidden="true"><div class="mx__bars"><i style="--h:18%;--i:0"></i><i style="--h:12%;--i:1"></i><i style="--h:9%;--i:2"></i><i style="--h:7%;--i:3"></i><i style="--h:8%;--i:4"></i><i style="--h:14%;--i:5"></i><i style="--h:26%;--i:6"></i><i style="--h:38%;--i:7"></i><i style="--h:46%;--i:8"></i><i style="--h:52%;--i:9"></i><i style="--h:58%;--i:10"></i><i style="--h:64%;--i:11"></i><i style="--h:70%;--i:12"></i><i style="--h:66%;--i:13"></i><i style="--h:61%;--i:14"></i><i style="--h:63%;--i:15"></i><i style="--h:72%;--i:16"></i><i style="--h:84%;--i:17"></i><i style="--h:96%;--i:18"></i><i style="--h:100%;--i:19" class="is-peak"></i><i style="--h:88%;--i:20"></i><i style="--h:70%;--i:21"></i><i style="--h:48%;--i:22"></i><i style="--h:30%;--i:23"></i></div></div>
+            <div class="mono mx__axis" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+          </div>
+          <ul class="mx__kpis" role="list">
+                <li class="mx-kpi"><span class="mx-kpi__label" data-i18n="measure.m1">Total audience</span><span class="mx-kpi__value"><b data-count="2.4" data-dec="1">2.4</b>M</span><svg class="mx-kpi__spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,24 20,20 40,21 60,15 80,11 100,4"/></svg></li>
+                <li class="mx-kpi"><span class="mx-kpi__label" data-i18n="measure.m2">Unique audience</span><span class="mx-kpi__value"><b data-count="1.1" data-dec="1">1.1</b>M</span><svg class="mx-kpi__spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,25 20,22 40,19 60,18 80,13 100,8"/></svg></li>
+                <li class="mx-kpi"><span class="mx-kpi__label" data-i18n="measure.m3">Campaign reach</span><span class="mx-kpi__value"><b data-count="68" data-dec="0">68</b>%</span><svg class="mx-kpi__spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,21 20,18 40,14 60,12 80,7 100,5"/></svg></li>
+                <li class="mx-kpi"><span class="mx-kpi__label" data-i18n="measure.m4">Frequency / OTS</span><span class="mx-kpi__value"><b data-count="3.4" data-dec="1">3.4</b>×</span><svg class="mx-kpi__spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,18 20,20 40,16 60,17 80,13 100,11"/></svg></li>
+                <li class="mx-kpi"><span class="mx-kpi__label" data-i18n="measure.m5">Average visits</span><span class="mx-kpi__value"><b data-count="4.2" data-dec="1">4.2</b></span><svg class="mx-kpi__spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,22 20,19 40,20 60,16 80,17 100,12"/></svg></li>
+                <li class="mx-kpi"><span class="mx-kpi__label" data-i18n="measure.m6">Minimum ad viewed</span><span class="mx-kpi__value"><b data-count="6" data-dec="0">6</b>s</span><svg class="mx-kpi__spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,16 20,16 40,14 60,15 80,13 100,13"/></svg></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -234,9 +248,9 @@
     <section class="section section--light band-bottom clients" id="clients" data-section="06" aria-labelledby="clients-title">
       <div class="container">
         <h2 class="h2 clients__title" id="clients-title" data-split data-i18n="clients.title">Brands we’ve worked with</h2>
-        <ul class="logos logos--row" role="list" aria-label="Client logos — placeholders">
-          <li>CLIENT LOGO</li><li>CLIENT LOGO</li><li>CLIENT LOGO</li><li>CLIENT LOGO</li><li>CLIENT LOGO</li><li>CLIENT LOGO</li>
-        </ul>
+      </div>
+      <div class="brands" aria-label="Brand logos — placeholders" data-i18n-attr="aria-label:brands.aria">
+        <div class="brands__track"><ul class="brands__set" role="list"><li><svg aria-hidden="true" focusable="false" viewBox="0 0 150 40"><circle cx="17" cy="20" r="11" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="17" cy="20" r="4"/><text x="36" y="27" font-family="Space Grotesk, sans-serif" font-size="21" font-weight="500" letter-spacing="-.5">Velora</text></svg></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 150 40"><path d="M4 30 L16 9 L22 19 L26 13 L36 30 Z"/><text x="44" y="27" font-family="Inter, sans-serif" font-size="17" font-weight="600" letter-spacing="3.5">QIMMA</text></svg></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 150 40"><text x="2" y="27" font-family="Inter, sans-serif" font-size="21" font-weight="600" letter-spacing="-.8">northpeak</text><path d="M110 12 l5 -6 l5 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 150 40"><path d="M6 27 a12 12 0 0 1 24 0 Z"/><rect x="2" y="29" width="32" height="2.6" rx="1.3"/><text x="40" y="27" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="500" letter-spacing="2">SUNDUNE</text></svg></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 150 40"><ellipse cx="17" cy="20" rx="14" ry="6" fill="none" stroke="currentColor" stroke-width="2.4" transform="rotate(-25 17 20)"/><circle cx="17" cy="20" r="5"/><text x="38" y="27" font-family="Inter, sans-serif" font-size="20" font-weight="600" font-style="italic" letter-spacing="-.4">Orbitra</text></svg></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 150 40"><text x="2" y="27" font-family="Georgia, 'Times New Roman', serif" font-size="20" letter-spacing="1">HALDEN</text><text x="88" y="27" font-family="Georgia, serif" font-size="20" font-style="italic">&amp; Co</text></svg></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 150 40"><text x="2" y="28" font-family="Space Grotesk, sans-serif" font-size="25" font-weight="500" letter-spacing="-1.2">marlo</text><circle cx="72" cy="25" r="3.2"/></svg></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 150 40"><path d="M16 6 L28 20 L16 34 L4 20 Z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16 13 L22 20 L16 27 L10 20 Z"/><text x="36" y="27" font-family="Inter, sans-serif" font-size="17" font-weight="500" letter-spacing="4">AUREA</text></svg></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 150 40"><rect x="2" y="12" width="5" height="16" rx="1"/><rect x="10" y="8" width="5" height="24" rx="1"/><rect x="18" y="15" width="5" height="10" rx="1"/><text x="30" y="27" font-family="Space Grotesk, sans-serif" font-size="20" font-weight="500" font-style="italic" letter-spacing="-.4">Kinetik</text></svg></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 150 40"><path d="M14 34 L14 18 M14 18 C9 12 4 12 1 14 M14 18 C10 10 12 6 14 4 M14 18 C18 10 24 9 27 12 M14 18 C20 14 25 16 28 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><text x="36" y="27" font-family="Inter, sans-serif" font-size="19" font-weight="600" letter-spacing=".5">Nakhla</text></svg></li></ul><ul class="brands__set" role="list" aria-hidden="true"><li><svg aria-hidden="true" focusable="false" viewBox="0 0 150 40"><circle cx="17" cy="20" r="11" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="17" cy="20" r="4"/><text x="36" y="27" font-family="Space Grotesk, sans-serif" font-size="21" font-weight="500" letter-spacing="-.5">Velora</text></svg></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 150 40"><path d="M4 30 L16 9 L22 19 L26 13 L36 30 Z"/><text x="44" y="27" font-family="Inter, sans-serif" font-size="17" font-weight="600" letter-spacing="3.5">QIMMA</text></svg></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 150 40"><text x="2" y="27" font-family="Inter, sans-serif" font-size="21" font-weight="600" letter-spacing="-.8">northpeak</text><path d="M110 12 l5 -6 l5 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 150 40"><path d="M6 27 a12 12 0 0 1 24 0 Z"/><rect x="2" y="29" width="32" height="2.6" rx="1.3"/><text x="40" y="27" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="500" letter-spacing="2">SUNDUNE</text></svg></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 150 40"><ellipse cx="17" cy="20" rx="14" ry="6" fill="none" stroke="currentColor" stroke-width="2.4" transform="rotate(-25 17 20)"/><circle cx="17" cy="20" r="5"/><text x="38" y="27" font-family="Inter, sans-serif" font-size="20" font-weight="600" font-style="italic" letter-spacing="-.4">Orbitra</text></svg></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 150 40"><text x="2" y="27" font-family="Georgia, 'Times New Roman', serif" font-size="20" letter-spacing="1">HALDEN</text><text x="88" y="27" font-family="Georgia, serif" font-size="20" font-style="italic">&amp; Co</text></svg></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 150 40"><text x="2" y="28" font-family="Space Grotesk, sans-serif" font-size="25" font-weight="500" letter-spacing="-1.2">marlo</text><circle cx="72" cy="25" r="3.2"/></svg></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 150 40"><path d="M16 6 L28 20 L16 34 L4 20 Z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16 13 L22 20 L16 27 L10 20 Z"/><text x="36" y="27" font-family="Inter, sans-serif" font-size="17" font-weight="500" letter-spacing="4">AUREA</text></svg></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 150 40"><rect x="2" y="12" width="5" height="16" rx="1"/><rect x="10" y="8" width="5" height="24" rx="1"/><rect x="18" y="15" width="5" height="10" rx="1"/><text x="30" y="27" font-family="Space Grotesk, sans-serif" font-size="20" font-weight="500" font-style="italic" letter-spacing="-.4">Kinetik</text></svg></li><li><svg aria-hidden="true" focusable="false" viewBox="0 0 150 40"><path d="M14 34 L14 18 M14 18 C9 12 4 12 1 14 M14 18 C10 10 12 6 14 4 M14 18 C18 10 24 9 27 12 M14 18 C20 14 25 16 28 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><text x="36" y="27" font-family="Inter, sans-serif" font-size="19" font-weight="600" letter-spacing=".5">Nakhla</text></svg></li></ul></div>
       </div>
     </section>
 

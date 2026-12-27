@@ -288,7 +288,7 @@ function setupMotion() {
   });
 
   // Batched reveals
-  const groups = '.section__lede, .about2__text, .about2__copy .btn, .about2__media, .stat, .channels__all, .measure__lede, .measure__chips, .measure__more, .measure__media, .case-card, .logos li, .cta2__lede, .cta2__btns, .cta2__contact, .footer__top > *, .footer__bottom';
+  const groups = '.section__lede, .about2__text, .about2__copy .btn, .about2__media, .stat, .channels__all, .measure__lede, .measure__more, .mx__board, .case-card, .cta2__lede, .cta2__btns, .cta2__contact, .footer__top > *, .footer__bottom';
   gsap.set(groups, { opacity: 0, y: 36 });
   ST.batch(groups, {
     start: 'clamp(top 90%)', once: true,   // clamp: rows in the last 10% of the page (footer bottom) still reveal
