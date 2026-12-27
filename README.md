@@ -17,6 +17,7 @@ Direction A "Digital Precision", dark mode, English + Arabic (RTL). Static site:
 
 | Version | Hero | Link |
 |---|---|---|
+| White · 3D | Pixel ring / billboard (Three.js), white theme | `white/` |
 | White · video | Hero 09, full-screen film behind the headline, clip dock | `white-video/` |
 | White · billboard | Hero 05, billboard plays the clips, scroll pushes into the screen | `white-billboard/` |
 
