@@ -1,0 +1,199 @@
+/* =========================================================================
+   Hero 08 — Reel columns (Figma page 10, frame 130:220)
+   Desktop = Figma 130:232 (1440 x 960, nav 96) · phone = Figma 130:312 (390 x 844, nav 64)
+
+   Layout rules
+   - .hx8__inner is the same box as the nav's .container (max 1440px, padding var(--margin)),
+     so the headline always starts on the logo's edge.
+   - The copy is pinned to the inline-start edge and centred in the space under the nav.
+   - The reels are pinned to the inline-end edge and fill that height.
+   - Sizes come from Figma: 1 Figma px = var(--f), the smaller of the width and height ratios.
+   ========================================================================= */
+
+/* ------------------------------------------------------------- tokens */
+.hx8 {
+  --nav: 96px;
+  --avail: calc(100vh - var(--nav));
+  --f: min(calc(min(100vw, 1440px) / 1440), calc(var(--avail) / 864));
+  --ink: var(--navy-deep);
+  --brand: var(--navy-brand);
+  --line: #E6E9F7;
+  --shade: 0 7 54;                                   /* navy-950 as rgb channels */
+  position: relative; height: 210vh; background: #FFFFFF;
+}
+@supports (height: 100svh) { .hx8 { --avail: calc(100svh - var(--nav)); } }
+.hx8 + * { position: relative; z-index: 2; background: #FFFFFF; }
+.nav__logo .nav__logo-w { display: none; }
+
+.hx8__sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #FFFFFF; }
+.hx8__inner {
+  position: absolute; top: var(--nav); bottom: 0; inset-inline: 0;
+  max-width: 1440px; margin-inline: auto; padding-inline: var(--margin);
+}
+
+/* ------------------------------------------------------------- copy (Figma 130:267) */
+.hx8__copy {
+  position: absolute; z-index: 3; top: 50%; inset-inline-start: var(--margin);
+  width: calc(var(--f) * 520); transform: translateY(-50%);
+}
+.hx8__copy > * { margin: 0; }
+.hx8__copy > * + * { margin-top: calc(var(--f) * 26); }
+
+.hx8__kicker {
+  display: flex; align-items: center; gap: calc(var(--f) * 26); white-space: nowrap;
+  font: 500 max(10px, calc(var(--f) * 12))/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--brand);
+}
+.hx8__kicker .px { flex: none; width: calc(var(--f) * 7); height: calc(var(--f) * 7); background: var(--brand); }
+.hx8__title { max-width: none; font: 500 calc(var(--f) * 80)/.96 var(--font-display); letter-spacing: -.04em; color: var(--ink); }
+.hx8__sub { width: calc(var(--f) * 440); font: 400 max(14px, calc(var(--f) * 19))/1.58 var(--font-body); color: #4A5862; }
+
+.hx8__ctas { display: flex; gap: calc(var(--f) * 12); }
+.hx8__btn {
+  display: inline-flex; align-items: center; gap: calc(var(--f) * 12);
+  height: calc(var(--f) * 54); min-height: 40px; padding: 0 calc(var(--f) * 28); border-radius: 999px;
+  font: 600 max(13px, calc(var(--f) * 15))/1 var(--font-body); white-space: nowrap;
+  transition: background-color .25s, color .25s;
+}
+.hx8__btn--fill { background: var(--brand); color: #FFFFFF; }
+.hx8__btn--fill:hover { background: var(--ink); }
+.hx8__btn--line { border: 1px solid var(--ink); color: var(--ink); }
+.hx8__btn--line:hover { background: var(--ink); color: #FFFFFF; }
+.hx8__btn .btn__arrow { font-size: 1.07em; transition: transform .3s var(--ease-out); }
+.hx8__btn:hover .btn__arrow { transform: translateX(3px); }
+
+.hx8__pills { display: flex; gap: calc(var(--f) * 8); }
+.hx8__pill {
+  display: inline-flex; align-items: center; gap: .6em; height: calc(var(--f) * 28); min-height: 24px; padding: 0 calc(var(--f) * 11);
+  border: 1px solid var(--line); border-radius: 999px; background: #FFFFFF; white-space: nowrap;
+  font: 500 max(9px, calc(var(--f) * 10))/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink);
+  transition: background-color .3s, color .3s, border-color .3s;
+}
+.hx8__pill:hover, .hx8__pill.is-on { background: var(--brand); border-color: var(--brand); color: #FFFFFF; }
+
+/* ------------------------------------------------------------- reels (Figma 130:285) */
+.hx8__reels {
+  position: absolute; top: 0; inset-inline-end: calc(var(--f) * 12);
+  width: calc(var(--f) * 780); height: 100%;
+  clip-path: inset(0 -80px);                         /* clip under the nav, keep the hover glow */
+}
+.hx8__col { position: absolute; top: 0; width: calc(var(--f) * 244); height: 100%; }
+.hx8__col:nth-child(1) { inset-inline-start: 0; }
+.hx8__col:nth-child(2) { inset-inline-start: calc(var(--f) * 268); }
+.hx8__col:nth-child(3) { inset-inline-start: calc(var(--f) * 536); }
+.hx8__track { position: absolute; inset: 0 0 auto; display: flex; flex-direction: column; gap: calc(var(--f) * 20); will-change: transform; }
+.hx8__col.is-dim .hx8__tile { filter: saturate(.5); opacity: .55; }
+
+/* entrance: the columns rise in one after another once the page intro has run */
+.hx8__col { transition: opacity 1s var(--ease-out), transform 1.6s var(--ease-out); transition-delay: calc(var(--i, 0) * .14s); }
+.hx8__reels.is-pre .hx8__col { opacity: 0; transform: translateY(calc(var(--f) * 140)); }
+
+/* white fades top + bottom (Figma 130:308 / 130:309) */
+.hx8__fade { position: absolute; z-index: 2; inset-inline: calc(var(--f) * -24); height: calc(var(--f) * 150); pointer-events: none; }
+.hx8__fade--t { top: 0; background: linear-gradient(180deg, #FFFFFF, rgb(255 255 255 / 0)); }
+.hx8__fade--b { bottom: 0; background: linear-gradient(0deg, #FFFFFF, rgb(255 255 255 / 0)); }
+
+/* ------------------------------------------------------------- tile (Figma 130:287) */
+.hx8__tile {
+  position: relative; display: block; flex: none; isolation: isolate; overflow: hidden;
+  height: calc(var(--f) * 434); border-radius: calc(var(--f) * 20); background: #F3F5FC; color: #FFFFFF;
+  transition: opacity .5s var(--ease-out), filter .5s var(--ease-out), box-shadow .4s var(--ease-out);
+}
+.hx8__tile img, .hx8__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hx8__tile img { transform: scale(1.02); }
+.hx8__vid { opacity: 0; transition: opacity .6s var(--ease-out); }
+
+/* overlay: navy 0 → .30 on still frames, → .55 on the playing clip */
+.hx8__tile::before, .hx8__tile::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity .5s; }
+.hx8__tile::after { background: linear-gradient(180deg, rgb(var(--shade) / 0), rgb(var(--shade) / .3)); }
+.hx8__tile::before { background: linear-gradient(180deg, rgb(var(--shade) / 0) 35%, rgb(var(--shade) / .55)); opacity: 0; }
+
+/* live = the one clip that plays in its column */
+.hx8__tile.is-live::before { opacity: 1; }
+.hx8__tile.is-live::after { opacity: 0; }
+.hx8__tile.is-live img { animation: hx8-drift 9s ease-in-out infinite alternate; }
+.hx8__tile.is-live .hx8__vid.is-ready { opacity: 1; }
+@keyframes hx8-drift { from { transform: scale(1.04); } to { transform: scale(1.12) translate3d(-2%, -1.5%, 0); } }
+
+/* held = the column under the pointer (Figma 130:296: cyan 3px stroke) */
+.hx8__col.is-held .hx8__tile.is-live {
+  box-shadow: 0 0 0 calc(var(--f) * 3) var(--cyan), 0 calc(var(--f) * 24) calc(var(--f) * 50) calc(var(--f) * -20) rgb(1 233 253 / .45);
+}
+
+/* labels: "▶ Indoor" tag (bottom) · "❚❚ Paused" chip (top) */
+.hx8__tag, .hx8__state {
+  position: absolute; z-index: 2; inset-inline-start: calc(var(--f) * 16);
+  display: inline-flex; align-items: center; gap: .75em; height: calc(var(--f) * 28); min-height: 22px; padding: 0 calc(var(--f) * 12);
+  border-radius: 999px; white-space: nowrap;
+  font: 500 max(9px, calc(var(--f) * 10))/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase;
+  opacity: 0; transform: translateY(6px); transition: opacity .4s var(--ease-out), transform .4s var(--ease-out);
+}
+.hx8__tag { bottom: calc(var(--f) * 18); background: rgb(var(--shade) / .5); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.hx8__state { top: calc(var(--f) * 16); background: #FFFFFF; color: var(--ink); }
+.hx8__tile.is-live .hx8__tag,
+.hx8__col.is-held .hx8__tile.is-live .hx8__state { opacity: 1; transform: none; }
+
+.hx8__dot { width: .8em; height: .8em; border-radius: 50%; background: var(--cyan); animation: hx8-ping 1.8s ease-out infinite; }
+@keyframes hx8-ping { 0% { box-shadow: 0 0 0 0 rgb(1 233 253 / .6); } 70%, 100% { box-shadow: 0 0 0 .7em rgb(1 233 253 / 0); } }
+.hx8__play { width: 0; height: 0; border-block: .42em solid transparent; border-inline-start: .66em solid currentColor; }
+.hx8__pz { display: inline-flex; gap: .22em; }
+.hx8__pz::before, .hx8__pz::after { content: ""; width: .28em; height: .95em; background: currentColor; }
+
+.hx8__tag-open, .hx8__snd { display: none; }
+.hx8__tile.has-sound .hx8__snd { display: inline; }
+.hx8__col.is-held .hx8__tile.is-live .hx8__tag-name { display: none; }
+.hx8__col.is-held .hx8__tile.is-live .hx8__tag-open { display: inline; }
+
+/* settle: caption under each card (top is set by hx8.js from the card position) */
+.hx8__cap {
+  position: absolute; inset-inline: 0; top: 0; z-index: 2; margin: 0; opacity: 0; pointer-events: none;
+  display: flex; align-items: baseline; gap: calc(var(--f) * 10);
+  font: 500 max(14px, calc(var(--f) * 18))/1.2 var(--font-display); color: var(--ink);
+}
+.hx8__cap b { font-weight: 500; }
+.hx8__cap .mono, .hx8__cap-go { font: 500 max(9px, calc(var(--f) * 10))/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--brand); }
+.hx8__cap-go { margin-inline-start: auto; }
+
+/* ------------------------------------------------------------- Arabic */
+[dir="rtl"] .hx8__title { font-family: var(--font-ar); font-size: calc(var(--f) * 68); line-height: 1.22; letter-spacing: 0; }
+[dir="rtl"] .hx8__sub, [dir="rtl"] .hx8__btn { font-family: var(--font-ar); }
+[dir="rtl"] .hx8__kicker, [dir="rtl"] .hx8__pill span:not(.mono), [dir="rtl"] .hx8__tag-name, [dir="rtl"] .hx8__tag-open,
+[dir="rtl"] .hx8__state, [dir="rtl"] .hx8__cap b, [dir="rtl"] .hx8__cap-go { font-family: var(--font-ar); letter-spacing: 0; }
+[dir="rtl"] .hx8__btn .btn__arrow { transform: scaleX(-1); }
+[dir="rtl"] .hx8__btn:hover .btn__arrow { transform: scaleX(-1) translateX(3px); }
+
+/* ------------------------------------------------------------- phone (Figma 130:312) */
+@media (max-width: 767px) {
+  .hx8 { --nav: 64px; --f: min(calc(100vw / 390), calc(var(--avail) / 700)); height: auto; }
+  .hx8__sticky { position: relative; height: auto; overflow: visible; }
+  /* one column in Figma order: kicker, title, pills, reel row, buttons */
+  .hx8__inner { position: relative; inset: auto; display: flex; flex-direction: column; gap: calc(var(--f) * 18); padding: calc(var(--nav) + var(--f) * 16) 0 calc(var(--f) * 40); }
+  .hx8__copy { display: contents; }
+  .hx8__copy > *, .hx8__copy > * + * { margin: 0 var(--margin); }
+  .hx8__kicker { order: 1; font-size: 11px; }
+  .hx8__kicker .px, .hx8__kicker > span:last-child, .hx8__sub { display: none; }
+  .hx8__title { order: 2; width: calc(var(--f) * 350); font-size: calc(var(--f) * 40); line-height: 1; }
+  [dir="rtl"] .hx8__title { font-size: calc(var(--f) * 36); line-height: 1.25; }
+  .hx8__pills { order: 3; }
+  .hx8__pill { height: 30px; padding: 0 13px; font-size: 10px; }
+  .hx8__pill .hx8__pill-n { display: none; }
+  .hx8__ctas { order: 5; gap: 10px; }
+  .hx8__btn { flex: 1 1 0; justify-content: center; height: 44px; padding: 0 12px; font-size: 15px; }
+
+  .hx8__reels {
+    order: 4; position: static; width: auto; height: auto; clip-path: none;
+    display: flex; gap: 12px; padding: 0 var(--margin); overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--margin); scrollbar-width: none;
+  }
+  .hx8__reels::-webkit-scrollbar { display: none; }
+  .hx8__col, .hx8__track { display: contents; }
+  .hx8__tile { order: var(--o); width: calc(var(--f) * 220); height: calc(var(--f) * 390); border-radius: 20px; scroll-snap-align: start; }
+  .hx8__tile[aria-hidden="true"], .hx8__cap, .hx8__fade { display: none; }
+  .hx8__tag { bottom: 16px; inset-inline-start: 16px; height: 28px; font-size: 10px; }
+}
+
+/* ------------------------------------------------------------- reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hx8 { height: auto; }
+  .hx8__sticky { position: relative; }
+  .hx8__tile.is-live img, .hx8__dot { animation: none; }
+}

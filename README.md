@@ -20,6 +20,7 @@ Direction A "Digital Precision", dark mode, English + Arabic (RTL). Static site:
 | White · 3D | Pixel ring / billboard (Three.js), white theme | `white/` |
 | White · video | Hero 09, full-screen film behind the headline, clip dock | `white-video/` |
 | White · billboard | Hero 05, billboard plays the clips, scroll pushes into the screen | `white-billboard/` |
+| White · reels | Hero 08, three reel columns (Indoor / Youth / Outdoor) that drift, pause on hover and settle into channel cards | `white-reels/` |
 
 The hero film and the photos are placeholder content from wavemediasa.com until the client supplies its own footage. Only the first 30.5 seconds of the film play (its statistics and logo end card are never shown).
 
