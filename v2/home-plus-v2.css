@@ -1,0 +1,24 @@
+/* Prototype 2 (Digital Impact) adjustments for the shared home-plus.css:
+   sharp corners like the rest of this prototype, brand tiles on the dark client band. */
+
+/* measurement */
+.mx .mx__copy .index { margin-bottom: 18px; }
+.mx .measure__lede { color: var(--slate-500); max-width: 460px; margin-bottom: 32px; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.6; }
+.mx .h2 { margin-bottom: 24px; font-size: clamp(38px, 3.9vw, 64px); line-height: 1; overflow-wrap: normal; word-break: normal; hyphens: none; }
+[dir="rtl"] .mx .h2 { line-height: 1.25; }
+.mx__board { border-radius: 0; clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px)); box-shadow: none; }
+.mx__chart, .mx-kpi { border-radius: 0; }
+.mx__live { border-radius: 0; }
+.mx__bars i { border-radius: 0; }
+.mx-kpi__value { font-weight: 700; }
+
+/* brands on the navy client band */
+.clients .brands { margin-bottom: var(--space-56); }
+.clients .brands__set li { border-radius: 0; color: var(--white); background: rgb(255 255 255 / .04); border: 1px solid var(--color-border); }
+.clients .brands__set svg { opacity: .55; }
+.clients .brands__set li:hover { background: rgb(1 233 253 / .06); border-color: var(--cyan); }
+.clients .brands__set li:hover svg { opacity: 1; }
+
+@media (max-width: 767px) {
+  .mx__board { clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px)); }
+}

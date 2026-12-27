@@ -440,7 +440,7 @@ function setupMotion() {
   });
 
   // Batched reveals
-  const groups = '.section__lede, .stat, .service, .work-card, .why__item, .step, .logos li, .quote, .contact__list > div, .form, .section .tbc, .footer__top > *, .footer__bottom';
+  const groups = '.section__lede, .stat, .service, .work-card, .why__item, .step, .mx__board, .quote, .contact__list > div, .form, .section .tbc, .footer__top > *, .footer__bottom';
   gsap.set(groups, { opacity: 0, y: 36 });
   ST.batch(groups, {
     start: 'top 90%', once: true,
