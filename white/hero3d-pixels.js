@@ -37,8 +37,8 @@ function buildEnvironment(renderer) {
     m.position.set(...pos); m.rotation.set(...rot); env.add(m);
   };
   panel(14, 4, 0xffffff, 3.2, [0, 9, 2], [Math.PI / 2, 0, 0]);
-  panel(3, 18, 0x01e9fd, 3.5, [-11, 0, 3], [0, Math.PI / 2, 0]);
-  panel(3, 14, 0x30ccfd, 3.0, [11, 2, -2], [0, -Math.PI / 2, 0]);
+  panel(3, 18, 0x00c2ff, 3.5, [-11, 0, 3], [0, Math.PI / 2, 0]);
+  panel(3, 14, 0x5cd6ff, 3.0, [11, 2, -2], [0, -Math.PI / 2, 0]);
   panel(16, 4, 0x1f5bff, 3.0, [0, -4, -11], [0, 0, 0]);
   panel(6, 6, 0xffffff, 1.8, [5, 3, 12], [0, Math.PI, 0]);
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -123,10 +123,10 @@ export async function createHero({ canvas, stage, lowPower = false, rtl = false,
   const glassMesh = new THREE.InstancedMesh(geo, glassMat, glassIdx.length);
   const glowMesh = new THREE.InstancedMesh(geo, glowMat, glowIdx.length);
   [glassMesh, glowMesh].forEach((m) => { m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; rig.add(m); });
-  const glassPalette = [0x010f7a, 0x0a1a6b, 0x1f5bff, 0x0a2fd0, 0x010c51, 0x1b6fe0].map((h) => new THREE.Color(h));
+  const glassPalette = [0x0e6bff, 0x13295a, 0x1f5bff, 0x0a2fd0, 0x0a1b3d, 0x1b6fe0].map((h) => new THREE.Color(h));
   glassIdx.forEach((k, n) => { cubes[k].mesh = glassMesh; cubes[k].n = n; cubes[k].gc = glassPalette[(rand() * glassPalette.length) | 0]; glassMesh.setColorAt(n, cubes[k].gc); });
   glassMesh.instanceColor.setUsage(THREE.DynamicDrawUsage);
-  const glowBase = [new THREE.Color(0x01e9fd), new THREE.Color(0x01e9fd), new THREE.Color(0x30ccfd)];
+  const glowBase = [new THREE.Color(0x00c2ff), new THREE.Color(0x00c2ff), new THREE.Color(0x5cd6ff)];
   glowIdx.forEach((k, n) => { cubes[k].mesh = glowMesh; cubes[k].n = n; cubes[k].gc = glowBase[(rand() * 3) | 0]; glowMesh.setColorAt(n, cubes[k].gc); });
   glowMesh.instanceColor.setUsage(THREE.DynamicDrawUsage);
 
@@ -152,7 +152,7 @@ export async function createHero({ canvas, stage, lowPower = false, rtl = false,
   const board = new THREE.Group(); rig.add(board);
   const WW = GC * CELL, WH = GR * CELL, BZ = 0.075, POLE = 2.7;
   const metal = new THREE.MeshPhysicalMaterial({ color: 0x6f84c4, metalness: 1, roughness: 0.38, envMapIntensity: 1.3, transparent: true, opacity: 0 });
-  const backMat = new THREE.MeshStandardMaterial({ color: 0x010c51, metalness: 0, roughness: 0.9, envMapIntensity: 0.35, transparent: true, opacity: 0 });   // white version: matte navy, no grey reflection
+  const backMat = new THREE.MeshStandardMaterial({ color: 0x0a1b3d, metalness: 0, roughness: 0.9, envMapIntensity: 0.35, transparent: true, opacity: 0 });   // white version: matte navy, no grey reflection
   const box = (w, h, d, x, y, z, mat = metal) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); board.add(m); return m; };
   box(WW + BZ * 2 + 0.06, BZ, 0.34, 0, WH / 2 + 0.03 + BZ / 2, -0.08);
   box(WW + BZ * 2 + 0.06, BZ, 0.34, 0, -WH / 2 - 0.03 - BZ / 2, -0.08);

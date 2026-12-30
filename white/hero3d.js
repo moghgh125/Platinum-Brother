@@ -74,11 +74,11 @@ function buildEnvironment(renderer) {
     m.position.set(...pos); m.rotation.set(...rot); env.add(m);
   };
   panel(14, 3, 0xffffff, 3.6, [0, 9, 1], [Math.PI / 2, 0, 0]);        // top softbox
-  panel(2.4, 18, 0x01e9fd, 3.2, [-11, 0, 3], [0, Math.PI / 2, 0]);    // left cyan strip
-  panel(2, 14, 0x30ccfd, 3.0, [11, 2, -2], [0, -Math.PI / 2, 0]);     // right sky strip
-  panel(16, 3, 0x010f7a, 4.0, [0, -4, -11], [0, 0, 0]);               // back navy band
+  panel(2.4, 18, 0x00c2ff, 3.2, [-11, 0, 3], [0, Math.PI / 2, 0]);    // left cyan strip
+  panel(2, 14, 0x5cd6ff, 3.0, [11, 2, -2], [0, -Math.PI / 2, 0]);     // right sky strip
+  panel(16, 3, 0x0e6bff, 4.0, [0, -4, -11], [0, 0, 0]);               // back navy band
   panel(5, 5, 0xffffff, 1.6, [5, 3, 12], [0, Math.PI, 0]);            // front key
-  panel(22, 1.2, 0x01e9fd, 2.6, [0, -9, 4], [-Math.PI / 2, 0, 0]);    // floor strip
+  panel(22, 1.2, 0x00c2ff, 2.6, [0, -9, 4], [-Math.PI / 2, 0, 0]);    // floor strip
   const pmrem = new THREE.PMREMGenerator(renderer);
   const tex = pmrem.fromScene(env, 0.035).texture;
   pmrem.dispose();
@@ -115,7 +115,7 @@ export async function createHero({ canvas, stage, lowPower = false, rtl = false,
   frameGeo.center();
   const frameMat = new THREE.MeshPhysicalMaterial({ color: 0xcfeaff, metalness: 1, roughness: 0.18, envMapIntensity: 1.2 });
   screen.add(new THREE.Mesh(frameGeo, frameMat));
-  const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x30ccfd, metalness: 0, roughness: 0.08, transparent: true, opacity: 0.1, depthWrite: false, envMapIntensity: 1.5 });
+  const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x5cd6ff, metalness: 0, roughness: 0.08, transparent: true, opacity: 0.1, depthWrite: false, envMapIntensity: 1.5 });
   const glass = new THREE.Mesh(new THREE.PlaneGeometry(FW - BEZ * 2, FH - BEZ * 2), glassMat);
   glass.position.z = 0.02; screen.add(glass);
   const ledMat = new THREE.ShaderMaterial({
@@ -138,7 +138,7 @@ export async function createHero({ canvas, stage, lowPower = false, rtl = false,
 
   // Logo pixels
   const pxGeo = new RoundedBoxGeometry(1, 1, 1, 3, 0.1);
-  const pxMat = new THREE.MeshPhysicalMaterial({ color: 0x01e9fd, emissive: 0x01b4e8, emissiveIntensity: 0.45, metalness: 0.15, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.1 });
+  const pxMat = new THREE.MeshPhysicalMaterial({ color: 0x00c2ff, emissive: 0x01b4e8, emissiveIntensity: 0.45, metalness: 0.15, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.1 });
   const rand = (() => { let s = 7; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
   const pixels = PIXELS.map(([x, y, z, s], i) => {
     const m = new THREE.Mesh(pxGeo, pxMat);
@@ -159,7 +159,7 @@ export async function createHero({ canvas, stage, lowPower = false, rtl = false,
   const dust = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), dustMat, DUST);
   dust.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   const dustData = [];
-  const palette = [new THREE.Color(0x01e9fd), new THREE.Color(0x30ccfd), new THREE.Color(0xffffff), new THREE.Color(0x1b2a85)];
+  const palette = [new THREE.Color(0x00c2ff), new THREE.Color(0x5cd6ff), new THREE.Color(0xffffff), new THREE.Color(0x22396e)];
   for (let i = 0; i < DUST; i++) {
     const c = palette[i % 7 === 0 ? 2 : i % 5 === 0 ? 3 : i % 2];
     dust.setColorAt(i, c.clone().multiplyScalar(0.35 + rand() * 0.9));

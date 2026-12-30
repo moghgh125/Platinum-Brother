@@ -21,22 +21,22 @@ img.hx-layer.is-on, img.hx-layer.is-was { animation: hx-zoom var(--d, 8s) linear
    rounded top corners; it overlaps the film by --sheet, so the hero still fills one screen. */
 .hx9 + * {
   position: relative; z-index: 2; margin-top: calc(var(--sheet) * -1); background: #FFFFFF;
-  border-radius: var(--sheet) var(--sheet) 0 0; box-shadow: 0 -24px 60px -28px rgb(0 7 54 / .55);
+  border-radius: var(--sheet) var(--sheet) 0 0; box-shadow: 0 -24px 60px -28px rgb(6 17 42 / .55);
 }
 .hx9 + *::before {   /* small grab line on the sheet */
-  content: ""; position: absolute; top: 14px; left: 50%; width: 44px; height: 4px; margin-left: -22px; border-radius: 4px; background: rgb(1 12 81 / .12);
+  content: ""; position: absolute; top: 14px; left: 50%; width: 44px; height: 4px; margin-left: -22px; border-radius: 4px; background: rgb(10 27 61 / .12);
 }
 .hx9__frame { position: relative; height: 100%; overflow: hidden; isolation: isolate; color: #FFFFFF; will-change: transform; }
 .hx9__shade {
   position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background:
-    linear-gradient(180deg, rgb(0 7 54 / .78) 0%, rgb(0 7 54 / .38) 22%, rgb(0 7 54 / .5) 50%, rgb(0 7 54 / .95) 100%),
-    linear-gradient(90deg, rgb(0 7 54 / .75) 0%, rgb(0 7 54 / .1) 75%);
+    linear-gradient(180deg, rgb(6 17 42 / .78) 0%, rgb(6 17 42 / .38) 22%, rgb(6 17 42 / .5) 50%, rgb(6 17 42 / .95) 100%),
+    linear-gradient(90deg, rgb(6 17 42 / .75) 0%, rgb(6 17 42 / .1) 75%);
 }
 [dir="rtl"] .hx9__shade {
   background:
-    linear-gradient(180deg, rgb(0 7 54 / .78) 0%, rgb(0 7 54 / .38) 22%, rgb(0 7 54 / .5) 50%, rgb(0 7 54 / .95) 100%),
-    linear-gradient(270deg, rgb(0 7 54 / .75) 0%, rgb(0 7 54 / .1) 75%);
+    linear-gradient(180deg, rgb(6 17 42 / .78) 0%, rgb(6 17 42 / .38) 22%, rgb(6 17 42 / .5) 50%, rgb(6 17 42 / .95) 100%),
+    linear-gradient(270deg, rgb(6 17 42 / .75) 0%, rgb(6 17 42 / .1) 75%);
 }
 
 /* ------------------------------------------------------------- top row: now playing + index */
@@ -49,11 +49,11 @@ img.hx-layer.is-on, img.hx-layer.is-was { animation: hx-zoom var(--d, 8s) linear
 }
 .hx9__now b { font-weight: 500; color: var(--cyan); }
 .hx9__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); animation: hx-pulse 1.8s ease-out infinite; }
-@keyframes hx-pulse { 0% { box-shadow: 0 0 0 0 rgb(1 233 253 / .6); } 100% { box-shadow: 0 0 0 10px rgb(1 233 253 / 0); } }
+@keyframes hx-pulse { 0% { box-shadow: 0 0 0 0 rgb(0 194 255 / .6); } 100% { box-shadow: 0 0 0 10px rgb(0 194 255 / 0); } }
 .hx9__index { display: flex; gap: 14px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: rgb(255 255 255 / .5); }
 .hx9__clip { position: relative; min-width: 96px; padding: 14px 0 6px; text-align: start; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; transition: color .4s var(--ease-out); }
 .hx9__clip::before { content: ""; position: absolute; top: 0; inset-inline: 0; height: 2px; border-radius: 2px; background: rgb(255 255 255 / .2); transition: background-color .3s; }
-.hx9__clip::after { content: ""; position: absolute; top: 0; inset-inline: 0; height: 2px; border-radius: 2px; background: var(--cyan); transform: scaleX(var(--p, 0)); transform-origin: left; box-shadow: 0 0 12px rgb(1 233 253 / .6); }
+.hx9__clip::after { content: ""; position: absolute; top: 0; inset-inline: 0; height: 2px; border-radius: 2px; background: var(--cyan); transform: scaleX(var(--p, 0)); transform-origin: left; box-shadow: 0 0 12px rgb(0 194 255 / .6); }
 [dir="rtl"] .hx9__clip::after { transform-origin: right; }
 .hx9__clip:hover { color: #FFFFFF; }
 .hx9__clip:hover::before { background: rgb(255 255 255 / .45); }
@@ -65,8 +65,8 @@ img.hx-layer.is-on, img.hx-layer.is-was { animation: hx-zoom var(--d, 8s) linear
 .hx9__kicker { margin-bottom: 18px; font-size: 13px; letter-spacing: .14em; color: var(--cyan); }
 .hx9__title {
   margin: 0 0 22px; max-width: none; color: #FFFFFF;
-  font-size: clamp(48px, min(7.9vw, 13.4svh), 124px); line-height: .92; letter-spacing: -.03em;
-  text-shadow: 0 10px 48px rgb(0 7 54 / .5);
+  font-size: clamp(48px, min(7.9vw, 13.4svh), 124px); line-height: .92; letter-spacing: -.015em;
+  text-shadow: 0 10px 48px rgb(6 17 42 / .5);
 }
 .hx9__title .split-word--accent .split-char, .hx9__title .split-word--accent .split-inner {
   background: linear-gradient(180deg, var(--sky) 10%, var(--cyan) 85%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none;
@@ -81,7 +81,7 @@ img.hx-layer.is-on, img.hx-layer.is-was { animation: hx-zoom var(--d, 8s) linear
 /* ------------------------------------------------------------- buttons + film control */
 .hx9__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
 .hx9__cta { background: #FFFFFF; color: var(--navy-deep); }
-.hx9__cta:hover { box-shadow: 0 0 0 6px rgb(255 255 255 / .14), 0 14px 34px -12px rgb(0 7 54 / .8); }
+.hx9__cta:hover { box-shadow: 0 0 0 6px rgb(255 255 255 / .14), 0 14px 34px -12px rgb(6 17 42 / .8); }
 .hx9 .hx9__ghost { color: #FFFFFF; border-color: rgb(255 255 255 / .38); background: rgb(255 255 255 / .06); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .hx9 .hx9__ghost:hover { color: #FFFFFF; border-color: #FFFFFF; background: rgb(255 255 255 / .14); }
 .hx-pause {
